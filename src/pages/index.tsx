@@ -53,7 +53,7 @@ export default function Home(): React.ReactElement {
 
             <div className={styles.statsRow}>
               <div className={styles.stat}>
-                <span className={styles.statValue}>8</span>
+                <span className={styles.statValue}>11</span>
                 <span className={styles.statLabel}>MCP tools out of the box</span>
               </div>
               <div className={styles.stat}>
@@ -87,14 +87,14 @@ export default function Home(): React.ReactElement {
               href="/docs/mcp/tools"
               icon="🛍️"
               title="Catalog tools"
-              body="search_products with category/type/stock filters. get_product returns full detail — description, tiered pricing, images, breadcrumbs, attributes. get_categories walks the tree with depth control."
+              body="search_products with category/type/stock filters. get_product returns full detail — description, pricing, images, breadcrumbs, attributes, rating and configurable options. get_categories walks the tree with depth control."
               cta="Browse tools"
             />
             <FeatureCard
               href="/docs/mcp/tools"
               icon="📦"
               title="Inventory & orders"
-              body="get_inventory reads MSI source stock, get_orders + get_order let agents look up status, line items, and shipments — every call scoped to the merchant's store API key."
+              body="get_inventory reads MSI source stock, estimate_shipping quotes live carrier rates, get_store_info serves contact details and policy pages, get_orders + get_order look up status, payment, shipments and tracking — every call scoped to the merchant's store API key."
               cta="Inventory tools"
             />
             <FeatureCard

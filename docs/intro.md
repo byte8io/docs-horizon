@@ -20,24 +20,27 @@ You don't run anything long-lived. Install the extension, paste the key, connect
 
 ## What you can do with it
 
-Out of the box, agents get eight tools that map cleanly onto a Magento storefront:
+Out of the box, agents get eleven tools that map cleanly onto a Magento storefront:
 
 | Tool | What an agent uses it for |
 |------|---------------------------|
-| `ping` | Quick connectivity check while setting up the integration. |
-| `search_products` | "Show me black hiking jackets under £200, in stock now." |
-| `get_product` | Full detail for a SKU — descriptions, prices, images, attributes. |
+| `search_products` | "Show me black hiking jackets under £200, in stock now." Also ranks best sellers and top-rated products. |
+| `get_product` | Full detail for a SKU — descriptions, prices, images, attributes, rating, configurable options. |
+| `get_reviews` | Approved customer reviews and the average rating for a SKU. |
 | `get_categories` | Walk the category tree to ground a recommendation. |
 | `get_inventory` | Read MSI source stock before promising delivery. |
+| `estimate_shipping` | Live carrier rates and delivery availability for a SKU to a country and postcode. |
+| `get_store_info` | Contact details, ships-to countries, carriers, payment methods, tax settings and policy pages. |
 | `get_orders` | Customer self-service: "where's my order?" |
-| `get_order` | Drill into a specific increment ID. |
+| `get_order` | Drill into a specific increment ID — items, payment, shipments, tracking, delivery estimate. |
 | `get_customers` | Look up an account by email or name. |
+| `list_stores` | Confirm which store a key is bound to. |
 
-See the [MCP tools reference](/docs/mcp/tools) for the full signature of each (plus two utility tools, `ping` and `list_stores`).
+Plus `ping` for connectivity checks. See the [MCP tools reference](/docs/mcp/tools) for the full signature of each.
 
 ## The AI Shopping Assistant
 
-Beyond making your catalog visible to *external* AI agents, Horizon ships an **on-site AI Shopping Assistant** — a chat widget on your own storefront that answers product and order-status questions from your live catalog, hosted end-to-end by Byte8. One toggle in the dashboard, one toggle in Magento admin. See [AI Shopping Assistant](/docs/assistant).
+Beyond making your catalog visible to *external* AI agents, Horizon ships an **on-site AI Shopping Assistant** — a chat widget on your own storefront that answers product, delivery, policy and order-status questions from your live store, hosted end-to-end by Byte8. One toggle in the dashboard, one toggle in Magento admin. See [AI Shopping Assistant](/docs/assistant).
 
 ## Where Horizon fits
 
@@ -61,4 +64,4 @@ Beyond making your catalog visible to *external* AI agents, Horizon ships an **o
 
 ## Pricing
 
-Usage-based on store count and monthly API calls. Soft caps with overage billing — we never return `429` to an AI in production because invisibility is the whole problem we're solving. See [byte8.io/products/horizon](https://byte8.io/products/horizon#pricing) for the live tier matrix.
+Usage-based on store count and monthly API calls. Quotas are soft caps: the gateway keeps serving past quota and tracks the excess rather than returning `429` to an AI, because invisibility is the whole problem we're solving. Automated overage billing is **coming soon**; until then overage is settled per your plan terms. See [byte8.io/products/horizon](https://byte8.io/products/horizon#pricing) for the live tier matrix.

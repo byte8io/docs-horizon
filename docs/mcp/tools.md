@@ -6,7 +6,7 @@ description: Every MCP tool the Horizon gateway exposes, with arguments, respons
 
 # MCP tools reference
 
-The gateway ships eight tools out of the box. Each is intentionally narrow and ecommerce-shaped — agents shouldn't have to compose half a dozen calls to answer *"is SKU X in stock and how much is it?"*.
+The gateway ships eleven tools (plus `ping`) out of the box. Each is intentionally narrow and ecommerce-shaped — agents shouldn't have to compose half a dozen calls to answer *"is SKU X in stock and how much is it?"*.
 
 All tools share these behaviours:
 
@@ -37,12 +37,13 @@ Free-text + filter search over the AI product index.
 
 | Argument | Type | Notes |
 |----------|------|-------|
-| `query` | string | Free-text. Matches name, SKU, or description. |
+| `query` | string (optional) | Free-text. Matches name, SKU, short description, category breadcrumbs, configurable option values and attribute labels, with shopper synonyms (t-shirt → tee, trousers → pants, …). Omit or pass `*` to browse — useful with `sort`. |
 | `limit` | int (optional) | Default 10, capped at 50. |
 | `page` | int (optional) | 1-based page number. |
 | `category_id` | int (optional) | Filter to a category subtree. |
 | `product_type` | string (optional) | `simple`, `configurable`, `bundle`, … |
 | `in_stock_only` | bool (optional) | `true` to limit to in-stock products. |
+| `sort` | string (optional) | `best_selling` (units sold in the last 365 days, excluding cancelled/refunded), `top_rated` (approved reviews), `price_asc`, `price_desc`. Default is relevance. |
 
 **Returns:** `{ products: ProductSummary[], total_count, page, page_size }` where each `ProductSummary` is:
 
@@ -55,11 +56,19 @@ Free-text + filter search over the AI product index.
   "price": 199.0,
   "currency": "GBP",
   "in_stock": true,
-  "url_path": "acme-hiking-jacket"
+  "url_path": "acme-hiking-jacket",
+  "url": "https://shop.acme.example/acme-hiking-jacket.html",
+  "rating_avg": 4.6,
+  "review_count": 12,
+  "sold_qty": 39,
+  "options": [
+    { "code": "color", "label": "Color", "values": ["Black", "Navy"] },
+    { "code": "size", "label": "Size", "values": ["S", "M", "L"] }
+  ]
 }
 ```
 
-For full detail (description, images, attributes), pass the SKU or ID to `get_product`.
+For configurable, grouped and bundle products `price` is the lowest variant price (a "from" price) and `options` lists the selectable attributes; `options` is empty for simple products. For full detail (description, images, attributes), pass the SKU or ID to `get_product`.
 
 ## `get_product`
 
@@ -85,6 +94,7 @@ Full product detail by SKU or numeric ID.
   "in_stock": true,
   "qty": 42.0,
   "url_path": "acme-hiking-jacket",
+  "url": "https://shop.acme.example/acme-hiking-jacket.html",
   "images": [
     { "url": "https://shop.acme.example/media/...jpg", "label": "Front", "position": 1, "is_main": true }
   ],
@@ -93,9 +103,25 @@ Full product detail by SKU or numeric ID.
   ],
   "attributes": [
     { "code": "color", "label": "Color", "value": "Black" }
-  ]
+  ],
+  "rating_avg": 4.6,
+  "review_count": 12,
+  "sold_qty": 39,
+  "options": []
 }
 ```
+
+## `get_reviews`
+
+Approved customer reviews for a product.
+
+| Argument | Type | Notes |
+|----------|------|-------|
+| `sku` | string | Product SKU. |
+| `limit` | int (optional) | Default 5, capped at 20. |
+| `page` | int (optional) | 1-based. |
+
+**Returns:** `{ sku, product_name, rating_avg, review_count, reviews: [...], total_count, page, page_size }` — each review carries `title`, `text`, `nickname`, `rating` and `created_at`. Only reviews approved in Magento admin are included.
 
 ## `get_categories`
 
@@ -137,6 +163,27 @@ Stock levels by SKU and MSI source. One row per (SKU, source) pair.
 
 An agent needing a total across sources sums the rows for the SKU; the per-source rows are useful when suggesting a fulfilment region.
 
+## `estimate_shipping`
+
+Delivery availability and live carrier rates for a destination, computed on a throwaway quote in Magento — nothing is saved to the store.
+
+| Argument | Type | Notes |
+|----------|------|-------|
+| `country` | string | ISO 3166-1 alpha-2 country code, e.g. `GB`. |
+| `postcode` | string (optional) | Needed for carriers that price by postcode. |
+| `region` | string (optional) | Region / state code where the carrier needs it. |
+| `city` | string (optional) | |
+| `sku` | string (optional) | Product to quote. Omit for a destination-only check. |
+| `qty` | number (optional) | Default 1, capped at 100. |
+
+**Returns:** `ships_to` (whether the store delivers to that country), `requires_shipping`, `methods[]` (carrier and method titles, `price`, transit days and an `estimated_delivery` date range when the merchant has configured [Delivery Estimates](/docs/magento-extension/configuration#delivery-estimates)), `unavailable[]` (carriers that declined with their message), `free_shipping_from` and `free_shipping_reason` (threshold or cart rule), `currency`, `subtotal`, `handling_days`.
+
+## `get_store_info`
+
+Everything an agent needs to answer "where are you, do you ship to me, how can I pay, what's your returns policy?". No arguments.
+
+**Returns:** `store` (name, phone, hours, email, address, VAT number, currency, locale, base URL), `ships_to` (country list or `worldwide`), `shipping_methods[]` and `payment_methods[]` (active carriers and payment methods), `tax` (whether prices include tax, display modes, the address tax is calculated on, and the rates in use per country, region and product class) and `pages[]` — the merchant's policy pages as plain text, chosen in Magento admin under **Knowledge Pages**.
+
 ## `get_orders`
 
 List orders with filters.
@@ -162,7 +209,13 @@ Full detail for a single order.
 |----------|------|-------|
 | `identifier` | string | Order increment ID (e.g. `"100000001"`) or entity ID. |
 
-**Returns:** an `OrderDetail` — line items (`sku`, `name`, `qty_ordered`, `price`, `row_total`), totals (`subtotal`, `tax_amount`, `shipping_amount`, `discount_amount`, `grand_total`), billing/shipping addresses, `payment_method`, `shipping_method`, `status`, `state`, timestamps.
+**Returns:** an `OrderDetail` — line items (`sku`, `name`, `qty_ordered`, `price`, `row_total`), totals (`subtotal`, `tax_amount`, `shipping_amount`, `discount_amount`, `grand_total`), billing/shipping addresses, `payment_method`, `shipping_method`, `status`, `state`, timestamps, plus:
+
+- `payment` — `status` (`paid`, `awaiting_payment`, `partially_refunded`, `refunded`, …), `total_paid`, `total_due`, `total_refunded`, `paid_at`.
+- `invoices[]` and `refunds[]` (credit memos) with increment IDs, dates, states and totals; `canceled_at` when the order was cancelled.
+- `shipments[]` with carrier and tracking numbers, `fulfilment_status` (`unshipped`, `partially_shipped`, `shipped`), `shipped_at`.
+- `delivery_estimate` — earliest and latest arrival dates computed by the Magento module from the merchant's handling time and per-carrier transit times, with `is_late` set when the latest date has passed without a shipment.
+- `last_comment` — the most recent customer-visible order comment.
 
 Useful for *"where's my order?"* self-service flows.
 
@@ -194,4 +247,4 @@ get_inventory(sku: "ABC-123")
 
 ## Rate limits
 
-Per-tenant monthly call quotas are tier-driven (see [pricing](https://byte8.io/products/horizon#pricing)). Paid tiers are soft-capped — requests keep serving past quota and the excess is tracked in [usage analytics](/docs/stores/usage-analytics). Only the free trial hard-caps at its quota.
+Per-tenant monthly call quotas are tier-driven (see [pricing](https://byte8.io/products/horizon#pricing)). Plans are soft-capped — requests keep serving past quota and the excess is tracked in [usage analytics](/docs/stores/usage-analytics). Only accounts with a hard cap set by arrangement are rejected at quota.

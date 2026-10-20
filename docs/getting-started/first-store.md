@@ -39,10 +39,10 @@ bin/magento cache:flush config
 The first rebuild fills the AI-friendly flat product table:
 
 ```bash
-bin/magento horizon:reindex
+bin/magento indexer:reindex byte8_horizon_product
 ```
 
-After that, save observers keep the index fresh automatically — no cron or Index Management configuration needed. See the [index freshness page](/docs/magento-extension/indexer).
+After that the index stays fresh on its own. It is a native Magento indexer: in *Update on Save* mode (the default) rows are rewritten as products, stock, reviews and orders change; in *Update by Schedule* mode the indexer cron picks changes up. See the [index freshness page](/docs/magento-extension/indexer).
 
 ## 4. Test the connection
 

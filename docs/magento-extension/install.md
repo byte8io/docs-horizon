@@ -51,8 +51,8 @@ After `setup:upgrade`:
 
 - Module `Byte8_Horizon` is registered.
 - The API route is mounted — i.e. `https://your-store.example/horizon/api/v1/*`.
-- A new table `byte8_horizon_product_index` is created, kept fresh by save observers (see [Index freshness](/docs/magento-extension/indexer)).
-- A CLI command `bin/magento horizon:reindex` for full index rebuilds.
+- A new table `byte8_horizon_product_index` is created, kept fresh by the native `byte8_horizon_product` indexer (see [Index freshness](/docs/magento-extension/indexer)).
+- A CLI command `bin/magento horizon:reindex` for full index rebuilds (alias of `indexer:reindex byte8_horizon_product`).
 - An admin config section appears at **Stores → Configuration → Byte8 → Horizon**.
 
 ## Verify the route is mounted
@@ -65,7 +65,7 @@ curl -i https://your-store.example/horizon/api/v1/health
 
 Before configuration you'll get a `503` with code `DISABLED` (module not enabled yet) or `NOT_CONFIGURED` (no API key saved) — that's correct: the endpoint exists, it just isn't configured. If you get a Magento 404 page, `setup:upgrade` didn't pick up the module — recheck the install.
 
-Once **Enabled** is on and the API key is set in admin (next page), the same endpoint returns `200` with `X-Horizon-Key: <key>` — and `401` for a wrong key.
+Once **Enabled** is on and the API key is set in admin (next page), the same endpoint returns `200` when called with the `X-Horizon-Key: <key>` header — and `401` for a wrong or missing key.
 
 ## Updating the extension
 
@@ -85,7 +85,7 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-This drops the `byte8_horizon_product_index` table and unmounts the route. Your data in the Horizon dashboard (store record, historic usage) is untouched — delete the store from the dashboard separately if you want it gone.
+This unmounts the route and removes the module's config section. The `byte8_horizon_product_index` table and the module's rows in `core_config_data` stay behind, as with any Magento module removed through Composer. To remove the package, the table and the config rows in one step use `bin/magento module:uninstall -r Byte8_Horizon` instead of `composer remove`. Your data in the Horizon dashboard (store record, historic usage) is untouched — delete the store from the dashboard separately if you want it gone.
 
 ## Next
 

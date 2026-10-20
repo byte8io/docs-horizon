@@ -17,8 +17,8 @@ The dashboard surfaces:
 - **API key** — visible only at create / rotate time.
 - **Status** — active / inactive (kill switch).
 - **Created at** — when the store was added.
-- **Connection state** — last successful test, latency, Magento version reported.
-- **Usage** — calls this month, current overage (if any), quota remaining.
+- **Connection state** — result of the last **Test connection** run: reachable or not, the Magento version and the extension version the store reported.
+- **Usage** — this store's share of the calls made this month (the quota itself is account-wide; see [Usage analytics](/docs/stores/usage-analytics)).
 
 Internally, each row lives in the `stores` table of `byte8_horizon`, scoped to your `user_id`. All MCP traffic and usage logs join through this row.
 
@@ -33,7 +33,7 @@ The number of stores you can create is tier-driven:
 | Agency | 15 |
 | Enterprise | Custom |
 
-The 14-day free trial runs on your chosen plan's limits.
+The Pro plan's 14-day free trial runs on Pro limits.
 
 When you hit the limit, the dashboard surfaces the constraint and `createStore` returns a structured error. Upgrading or removing an unused store unblocks immediately.
 
@@ -49,7 +49,7 @@ Inactive stores still count toward your max-stores limit. Delete the record outr
 
 ## Deleting a store
 
-Deleting removes the store, invalidates the API key, and detaches its usage history (retained for account-level totals, no longer attributable to the store). The Magento side is untouched — you should also disable the extension or rotate the key on Magento admin if you don't want stale `/horizon/*` traffic.
+Deleting removes the store, invalidates the API key, deletes its assistant settings and conversation transcripts, and detaches its usage history (retained for account-level totals, no longer attributable to the store). The Magento side is untouched — you should also disable the extension or rotate the key on Magento admin if you don't want stale `/horizon/*` traffic.
 
 ## Next
 

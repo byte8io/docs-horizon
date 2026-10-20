@@ -8,7 +8,7 @@ description: An on-site AI chat assistant for your storefront, answering product
 
 Horizon includes an **on-site shopping assistant**: a chat widget on your storefront that answers shopper questions — *"do you have this in stock?"*, *"where's my order?"* — grounded in your live catalog through the same read-only access the MCP gateway uses. Byte8 hosts the AI; you don't bring your own model or API keys.
 
-Works on Luma, Hyvä, and custom themes — the widget is a self-contained script tag, no theme integration required.
+The widget is a self-contained script tag injected through Magento's standard `before.body.end` container, so it works on any theme that renders that container — Luma, Hyvä and custom themes alike — with no template changes.
 
 ## Enable it (two switches)
 
@@ -19,8 +19,10 @@ Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush
 
 ## What it can do
 
-- Search products, quote prices and stock from live tool calls — it only states catalog facts returned by your store, and says so when it can't find something.
-- Order status lookup — **only** when the shopper provides both their order number *and* the email used at checkout, verified server-side. The response is limited to status, items, and totals; addresses, payment details, and names are never exposed.
+- Search products, quote prices and stock from live tool calls — it only states catalog facts returned by your store, and says so when it can't find something. It can recommend best sellers and top-rated products, confirm colours and sizes on configurable products, and quote reviews.
+- Delivery questions — ships-to countries, live carrier rates and estimated arrival dates for a postcode, free-shipping thresholds — from the same shipping engine your checkout uses, with the dates computed by the Magento module from your [Delivery Estimates](/docs/magento-extension/configuration#delivery-estimates) settings.
+- Store questions — contact details, opening hours, payment methods, whether prices include tax, and your returns / delivery / payment policies, quoted from the CMS pages you select as **Knowledge Pages** in Magento admin.
+- Order status lookup — **only** when the shopper provides both their order number *and* the email used at checkout, matched server-side. The response is limited to status, items, totals, payment status, invoices and credit memos, shipments with tracking numbers and the delivery estimate; names, email addresses and postal addresses are never passed to the model.
 - Follow your **custom instructions** for tone and store policies.
 
 ## What it deliberately can't do
@@ -34,10 +36,11 @@ Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush
 - The widget embeds a **publishable key** (`hzp_…`) that only grants assistant chat for your store — it cannot call MCP tools or the admin API. Rotate it any time from the dashboard.
 - Conversations are scoped to the shopper's own browser session.
 - Wrong order-number/email combinations return a neutral "not found" — order numbers can't be probed.
+- Configuration problems on your side (a carrier that fails, a cart rule that makes shipping free below the threshold) are never described to shoppers as bugs; the assistant answers with what it can confirm and points to your contact channels for the rest.
 
 ## Transcripts & usage
 
-**Dashboard → Assistant → Conversations** lists every conversation with the full transcript, which tools the assistant called, and token usage. Assistant messages are metered separately from MCP API calls, against your plan's monthly assistant-message quota.
+**Dashboard → Assistant → Conversations** lists every conversation with the full transcript, which tools the assistant called, the model used and token usage. Assistant messages are metered separately from MCP API calls, against your plan's monthly assistant-message quota.
 
 ## GraphQL
 

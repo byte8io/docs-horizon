@@ -56,15 +56,15 @@ Same root causes as a failed connection test. Re-run **Test connection** in the 
 - `get_product` / `get_order` with an unknown identifier return a clean not-found result — the agent should retry with `search_products` / `get_orders` first.
 - For anything else, the tool error message carries the HTTP status the extension returned; `var/log/exception.log` on the Magento side usually has the full picture.
 
-### `Rate limit exceeded` (during the free trial)
+### `Rate limit exceeded`
 
-The 14-day free trial is hard-capped at the plan quota. Once the trial converts, paid tiers switch to soft caps — requests keep serving past quota.
+Only accounts with a hard cap set by arrangement see this; plans are soft-capped by default and keep serving past quota. If you see it unexpectedly, check **Dashboard → Usage** and contact support.
 
 ## AI sees stale data
 
 The catalog changed but the agent reports the old state.
 
-- **Search results** stale? The flat index missed the change — bulk imports and SQL-level changes bypass the save observers. Run `bin/magento horizon:reindex`.
+- **Search results** stale? The flat index missed the change — bulk imports and SQL-level changes bypass Magento's save path. Run `bin/magento indexer:reindex byte8_horizon_product`, or switch the indexer to *Update by Schedule* if this is routine.
 - **Product detail / inventory / order** data is read live from Magento on every call, so staleness there points at hitting the wrong store (check `list_stores`) or the change not actually being saved.
 - See [Index freshness](/docs/magento-extension/indexer) for the full model.
 

@@ -1,37 +1,37 @@
 ---
 sidebar_position: 3
 title: Index freshness
-description: How the flat AI-index table stays fresh — save observers, the horizon:reindex command, and invalidation webhooks.
+description: How the flat AI-index table stays fresh — the native byte8_horizon_product indexer, its two modes, the horizon:reindex command, and invalidation webhooks.
 ---
 
 # Index freshness
 
 Magento's catalog is EAV — flexible, but expensive to read in the shapes AI agents want. The Horizon extension solves this by maintaining a **flat AI-index table** (`byte8_horizon_product_index`): denormalised rows with the fields an AI agent actually needs, so `search_products` runs a fast fulltext query instead of EAV joins.
 
-## How the index stays fresh
+## A native Magento indexer
 
-Two mechanisms, both automatic:
+The table is maintained by a regular Magento indexer, `byte8_horizon_product` (**Horizon AI Product Index** in **System → Tools → Index Management**). It behaves like any core indexer:
 
-1. **Save observers.** Product, category, and stock saves (including MSI source-item changes) trigger a partial reindex of the affected rows the moment the save commits. No cron dependency — agents see the new state on the next call.
-2. **Full rebuild command.** A CLI command rebuilds the whole table:
+- `bin/magento indexer:status byte8_horizon_product` shows whether it is valid or needs a rebuild.
+- `bin/magento indexer:reindex byte8_horizon_product` rebuilds it in full. `bin/magento horizon:reindex` is an alias that does the same.
+- It supports both indexer modes:
 
-```bash
-bin/magento horizon:reindex
-```
+| Mode | How rows are refreshed |
+|------|------------------------|
+| **Update on Save** (default) | Product, category, stock, review and order saves rewrite the affected rows as part of the save. Agents see the new state on the next call. |
+| **Update by Schedule** | Changes are recorded in the indexer changelog (product attributes, category assignments, stock items, reviews, order items) and applied by the `indexer_update_all_views` cron. Recommended for large catalogs and bulk imports: `bin/magento indexer:set-mode schedule byte8_horizon_product`. |
 
-Run the full rebuild after:
+Run a full rebuild after:
 
 - First install (the index starts empty — this step is required).
-- Bulk imports or attribute changes via SQL/CLI that bypass the save observers.
-- A module upgrade that changes the index schema.
-
-:::note
-Horizon does **not** register a Magento framework indexer — you won't find it in **System → Tools → Index Management**, and there is no "Update on Save / Update by Schedule" mode to configure. Freshness is observer-driven with `horizon:reindex` as the manual full rebuild.
-:::
+- Bulk imports or attribute changes via SQL/CLI that bypass Magento's save path while in *Update on Save* mode.
+- A module upgrade that changes the index schema (the changelog lists these).
 
 ## What's in the index
 
-One row per product, with the search-relevant fields denormalised: SKU, name, descriptions (fulltext-indexed), type, pricing, stock summary, and category references. Detail calls (`get_product`) read live from Magento's repositories, so prices and options in detail responses are never stale.
+One row per product with the search-relevant fields denormalised: SKU, name, descriptions, type, price and special price (for configurable, grouped and bundle products the lowest variant price, shown as a "from" price), stock summary, category IDs and breadcrumb names, average rating and review count, units sold in the last 365 days (drives `sort=best_selling`), configurable colour/size options, and the product URL. The fulltext index covers name, SKU, short description and a search-text column with category breadcrumbs, option values and attribute labels, so "men's blue t-shirt" finds a tee assigned only to *Men › Tops › Tees*.
+
+Detail calls (`get_product`) read live from Magento's repositories, so prices, images and attributes in detail responses are never stale.
 
 ## Invalidation push (webhooks)
 
@@ -50,13 +50,15 @@ Today the gateway reads your catalog live on every tool call, so there is no gat
 
 ## When AI sees stale data
 
-- **Search results**: fresh as of the last observer-driven index write — effectively real-time for normal admin saves; stale after SQL-level bulk changes until you run `horizon:reindex`.
-- **Product detail / inventory / orders**: read live from Magento on every call — never stale.
+- **Search results** in *Update on Save* mode: fresh as of the last save — effectively real-time for normal admin saves; stale after SQL-level bulk changes until you run a full reindex.
+- **Search results** in *Update by Schedule* mode: as fresh as the last indexer cron run (typically one minute).
+- **Product detail / inventory / orders / reviews / shipping estimates**: read live from Magento on every call — never stale.
 
 ## Troubleshooting
 
 | Symptom | Likely cause |
 |---------|--------------|
-| New product not visible to `search_products` | Added via import/SQL that bypassed observers — run `bin/magento horizon:reindex`. |
-| Search index empty after install | The first full rebuild hasn't run — `bin/magento horizon:reindex`. |
+| New product not visible to `search_products` | Added via import/SQL that bypassed the save path — run `bin/magento indexer:reindex byte8_horizon_product`. |
+| Search index empty after install | The first full rebuild hasn't run. |
 | Old price in *search results* (detail is correct) | Same as above — rebuild; detail calls always read live. |
+| Index Management shows **Reindex required** | Normal after a bulk change in *Update on Save* mode — run the rebuild. In schedule mode, check `bin/magento cron:run` is scheduled. |

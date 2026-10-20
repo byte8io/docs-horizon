@@ -49,7 +49,7 @@ Walk through `search_products` step-by-step:
 
 1. **MCP request lands** at `/mcp`. The `rmcp` server deserialises the JSON-RPC envelope.
 2. **Auth middleware** reads the bearer key, looks up the store, and attaches the store context to the request.
-3. **Rate-limit check** — during the free trial, an exhausted monthly quota rejects the call here. On paid tiers the call proceeds and the excess is tracked.
+3. **Rate-limit check** — the account's monthly usage is compared with its plan quota. Plans are soft-capped: the call proceeds and the excess is tracked. (A hard cap exists as an account-level setting for special cases, and only then does an exhausted quota reject the call.)
 4. **Tool dispatcher** routes the call to the `search_products` handler.
 5. **The gateway** issues `GET https://<base_url>/horizon/api/v1/products?...` with the store-side `X-Horizon-Key`.
 6. **Response shaping** — the extension JSON is mapped to the MCP `ProductSummary` type with denormalised fields.
@@ -63,10 +63,10 @@ Monthly call quotas are checked per account against your plan tier:
 
 | Tier | Behaviour at quota |
 |------|--------------------|
-| Free trial (first 14 days) | Hard cap — calls are rejected until the trial converts |
 | Starter / Pro / Agency / Enterprise | Soft cap — requests keep serving, the excess is tracked and shown in [usage analytics](/docs/stores/usage-analytics). Automated overage billing is **coming soon**; until then overage is settled per your plan terms. |
+| Hard-capped accounts (by arrangement only) | Calls past quota are rejected with a rate-limit error until the month rolls over. |
 
-We never 429 a paid tier — visibility is what merchants pay for, so the gateway prefers to serve than block.
+By default we never 429 a plan — visibility is what merchants pay for, so the gateway prefers to serve than block.
 
 ## What the gateway is **not**
 

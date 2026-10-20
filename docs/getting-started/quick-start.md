@@ -12,7 +12,7 @@ Goal: get an AI agent making real MCP calls into your Magento catalog. Three ste
 
 Sign up at [horizon.byte8.io](https://horizon.byte8.io). If you already have a Byte8 account (Pulsar or Orbit user), the same login works — Horizon access is granted via [byte8.io/products/horizon](https://byte8.io/products/horizon#pricing) checkout.
 
-Every plan starts with a **14-day free trial** — full Pro-tier features, hard-capped at the plan quota during the trial so there are no surprise charges.
+The **Pro** plan starts with a **14-day free trial** through Stripe checkout — full Pro features, and you can cancel before the trial ends without being charged.
 
 ## 2. Install the Magento extension
 
@@ -34,8 +34,10 @@ Then in Magento admin, go to **Stores → Configuration → Byte8 → Horizon** 
 - Build the flat AI-index table once:
 
 ```bash
-bin/magento horizon:reindex
+bin/magento indexer:reindex byte8_horizon_product
 ```
+
+(`bin/magento horizon:reindex` does the same thing.)
 
 Full walkthrough: [Install the extension](/docs/magento-extension/install).
 

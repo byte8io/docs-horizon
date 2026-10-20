@@ -15,7 +15,7 @@ For every call:
 | Field | Use |
 |-------|-----|
 | `store_id` | Which connected store the call targeted. |
-| `tool_name` | Which of the 8 MCP tools was invoked. |
+| `tool_name` | Which MCP tool was invoked. Assistant exchanges are logged as `assistant.message` and metered against the separate assistant quota. |
 | `execution_time_ms` | End-to-end gateway latency for that call. |
 | `success` | Did the tool return successfully? |
 | `created_at` | Timestamp, used for the daily and time-series views. |
@@ -28,7 +28,7 @@ Note: the **arguments** to the call are not stored. We log *that* `search_produc
 
 An area chart over the last N days (selectable: 7, 30, 90). Shows total calls per day, plus a stacked breakdown by `success` so you can see error bursts.
 
-Plan-tier analytics retention (how far back you can query):
+Analytics retention per plan (the history we commit to keeping):
 
 | Tier | Retention |
 |------|-----------|
@@ -59,9 +59,9 @@ Your **account's** current month sits against the plan's monthly cap (the quota 
 - **Used** — calls made this month.
 - **Quota** — monthly cap.
 - **Remaining** — quota minus used.
-- **Overage** — calls beyond quota (paid tiers only — the free trial is hard-capped).
+- **Overage** — calls beyond quota.
 
-When usage approaches the quota, the dashboard surfaces a warning. Past 100% on a paid tier, calls continue and the excess is tracked.
+When usage approaches the quota, the dashboard surfaces a warning. Past 100%, calls continue and the excess is tracked.
 
 Overage pricing is $5 per 1,000 calls (see [pricing](https://byte8.io/products/horizon#pricing)). **Automated overage billing is coming soon** — until it ships, overage is settled per your plan terms rather than charged automatically.
 
@@ -84,7 +84,7 @@ A rough rule of thumb for picking a tier (account-wide):
 - **3,000 – 15,000 calls / day** → Agency (500k / month, often for one or two heavy stores).
 - **> 15,000 calls / day**, dedicated isolation, or compliance requirements → Enterprise.
 
-If you're consistently in the overage band, upgrading is cheaper than the marginal $5/1k — the dashboard surfaces the break-even comparison.
+If you're consistently in the overage band, upgrading is cheaper than the marginal $5/1k.
 
 ## Anomaly detection
 

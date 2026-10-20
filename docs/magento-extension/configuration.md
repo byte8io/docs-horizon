@@ -23,16 +23,29 @@ The dashboard generates the API key; the admin field just stores it. Anyone who 
 | Field | Purpose |
 |-------|---------|
 | **Enabled** | Injects the Horizon assistant chat widget on storefront pages. Widget configuration (publishable key, name, colour) is fetched automatically from the gateway using your API key — enable the assistant for the store in your Horizon dashboard first. See [AI Shopping Assistant](/docs/assistant). |
+| **Knowledge Pages** | CMS pages the assistant (and the `get_store_info` tool) may quote when shoppers ask about delivery times, returns, refunds, payment or how to contact you. Leave empty to auto-detect pages whose title or URL key mentions shipping, delivery, returns, FAQ, customer service, contact, terms or payment. Page content is served as plain text. |
+
+## Delivery Estimates
+
+These settings let the assistant and the `get_order` / `estimate_shipping` tools say roughly when an order will arrive. The module computes the dates in the store timezone; the AI only reads them.
+
+| Field | Purpose |
+|-------|---------|
+| **Handling Time (days)** | Days between an order being placed and being dispatched (default 1). Used for orders that haven't shipped yet and for quotes to new shoppers. |
+| **Count Business Days Only** | `Yes` (default) skips Saturdays and Sundays when adding handling and transit days. |
+| **Transit Times** | Min/max days in transit per carrier, optionally per method code (e.g. `express`). When a carrier has no row, the module falls back to a time written in the method title, such as "Standard Delivery (3-5 days)"; otherwise it gives no date. |
 
 ## CLI
 
-All fields can be set via `bin/magento config:set`:
+The scalar fields can be set via `bin/magento config:set` (Knowledge Pages and Transit Times are easier to manage in admin):
 
 ```bash
 bin/magento config:set byte8_horizon/general/enabled 1
 bin/magento config:set byte8_horizon/general/api_key 'paste-key-here'
 bin/magento config:set byte8_horizon/general/gateway_url 'https://horizon.byte8.io'
 bin/magento config:set byte8_horizon/assistant/enabled 1
+bin/magento config:set byte8_horizon/delivery/handling_days 1
+bin/magento config:set byte8_horizon/delivery/business_days 1
 bin/magento cache:flush config
 ```
 

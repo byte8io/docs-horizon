@@ -29,8 +29,15 @@ magento/framework
 magento/module-catalog
 magento/module-store
 magento/module-sales
+magento/module-sales-rule
 magento/module-customer
 magento/module-inventory-api
+magento/module-quote
+magento/module-shipping
+magento/module-payment
+magento/module-directory
+magento/module-cms
+magento/module-config
 byte8/module-core   # shared Byte8 module utilities
 ```
 
@@ -42,8 +49,8 @@ After `composer require` + `setup:upgrade`:
 
 - A new module `Byte8_Horizon` registered with Magento.
 - A read-only JSON API at `/horizon/api/v1/*` (no admin/UI exposure).
-- A `byte8_horizon_product_index` flat table (created by `db_schema.xml`), kept fresh by save observers.
-- A CLI command `bin/magento horizon:reindex` for full index rebuilds.
+- A `byte8_horizon_product_index` flat table (created by `db_schema.xml`), kept fresh by a native Magento indexer (`byte8_horizon_product`, visible in Index Management).
+- A CLI command `bin/magento horizon:reindex` for full index rebuilds (alias of `indexer:reindex byte8_horizon_product`).
 - A new admin config section under **Stores → Configuration → Byte8 → Horizon**.
 
 See the [extension configuration page](/docs/magento-extension/configuration) for what each admin field does.
@@ -55,7 +62,7 @@ You will need:
 1. **Composer access on the Magento server.**
 2. **The Byte8 Composer registry credentials** (issued on first sign-up).
 3. **An admin login** to paste the API key.
-4. **CLI access** to run `setup:upgrade` and `horizon:reindex`.
+4. **CLI access** to run `setup:upgrade` and the first reindex.
 
 If you're using [Byte8 Orbit](https://docs.byte8.io/orbit/) for deploys, add the package to your `composer.json` and let Orbit's next deploy run `setup:upgrade` for you — no SSH needed.
 
