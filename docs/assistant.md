@@ -44,6 +44,8 @@ Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush
 
 **Dashboard → Assistant → Conversations** lists every conversation with the full transcript, which tools the assistant called, the model used and token usage. Assistant messages are metered separately from MCP API calls, against your plan's monthly allowance (Starter 500, Pro 3,000, Agency 15,000, Enterprise unlimited). The allowance is a hard cap: once reached, the widget answers shoppers with a short "unavailable this month" message until the month rolls over or you upgrade. The dashboard overview shows how much of it you have used.
 
+You are emailed as the allowance runs down, once per threshold per month: when the month-end projection from your current pace overshoots the allowance (from the 5th of the month, once a quarter is used), at 80 % used, and when it is reached. The same applies to MCP tool calls. Each email shows the figures, the reset date and the next plan up.
+
 ## GraphQL
 
 Settings and transcripts are scriptable via the [admin API](/docs/api/graphql): `assistantSettings`, `conversations` (cursor-paginated), `conversation`, `updateAssistantSettings`, and `rotateAssistantKey` (returns the publishable key — shown once).

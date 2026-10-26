@@ -33,6 +33,8 @@ Limits are tier-driven and applied to your account automatically from your subsc
 | Agency | 15 | 500,000 | 15,000 |
 | Enterprise | Unlimited | Unlimited | Unlimited |
 
+The account owner is emailed when a monthly allowance is on course to run out, at 80 % used and when it is reached — once per threshold per month, for MCP calls and assistant messages alike.
+
 MCP call quotas are soft caps (see [Usage analytics](/docs/stores/usage-analytics)). The assistant allowance is a hard cap on every plan: past it the widget tells shoppers the assistant is unavailable until the month rolls over. The Pro plan's 14-day free trial runs on Pro limits.
 
 When you hit the limit, the dashboard surfaces the constraint and `createStore` returns a structured error. Upgrading or removing an unused store unblocks immediately.
