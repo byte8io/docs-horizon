@@ -25,6 +25,8 @@ Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush
 - Order status lookup — **only** when the shopper provides both their order number *and* the email used at checkout, matched server-side. The response is limited to status, items, totals, payment status, invoices and credit memos, shipments with tracking numbers and the delivery estimate; names, email addresses and postal addresses are never passed to the model.
 - Follow your **custom instructions** for tone and store policies.
 
+- **Guides and articles.** For how-to and "which should I choose" questions it searches your CMS pages and blog posts (Magefan Blog is supported out of the box, module 1.4+), reads the best match and answers from it with a link to the article. It never claims you have no blog without searching.
+
 ## What it deliberately can't do
 
 - No cart, checkout, refunds, or order changes — it's read-only and says so, directing shoppers to your contact channels.

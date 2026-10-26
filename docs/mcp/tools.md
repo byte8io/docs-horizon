@@ -184,6 +184,31 @@ Everything an agent needs to answer "where are you, do you ship to me, how can I
 
 **Returns:** `store` (name, phone, hours, email, address, VAT number, currency, locale, base URL), `ships_to` (country list or `worldwide`), `shipping_methods[]` and `payment_methods[]` (active carriers and payment methods), `tax` (whether prices include tax, display modes, the address tax is calculated on, and the rates in use per country, region and product class) and `pages[]` — the merchant's policy pages as plain text, chosen in Magento admin under **Knowledge Pages**.
 
+## `search_content`
+
+Keyword search over the store's editorial content: CMS pages and blog posts (buying guides, how-tos, comparisons, FAQs). Blog posts come from Magefan Blog when it is installed; other blog modules can be added as providers.
+
+| Argument | Type | Notes |
+|----------|------|-------|
+| `query` | string (optional) | Keywords matched against titles and bodies. Omit for the newest items. |
+| `limit` | number (optional) | Default 10, max 20. |
+| `content_type` | string (optional) | `page` (CMS pages) or `post` (blog posts). Default: both. |
+
+**Returns:** `items[]` (`type`, `id`, `title`, `url`, `excerpt`, `published_at`) best match first, `terms` (the words actually searched) and `sources[]` — the content types this store exposes. An empty `sources` list means the store publishes no searchable content of that type, which is different from a search with no hits.
+
+Requires module 1.4 or newer; older modules answer 404.
+
+## `get_content`
+
+One page or post as plain text.
+
+| Argument | Type | Notes |
+|----------|------|-------|
+| `content_type` | string | `page` or `post`, from a `search_content` result. |
+| `identifier` | string | The item's `id` (URL key) from a `search_content` result. |
+
+**Returns:** `type`, `id`, `title`, `url`, `content` (plain text, CMS directives rendered), `published_at`, and `truncated` when the body was cut at the module's 20,000-character cap.
+
 ## `get_orders`
 
 List orders with filters.
