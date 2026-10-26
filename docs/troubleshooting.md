@@ -34,7 +34,8 @@ The `/horizon/api/v1/*` route isn't mounted in Magento.
 
 The gateway can't reach the store's base URL from the public internet.
 
-- Is the store behind a VPN, IP allowlist, or basic-auth wall? The gateway needs unauthenticated TLS access to `https://<your-store>/horizon/*`.
+- Is the store behind a VPN, firewall or IP allowlist? The gateway calls `https://<your-store>/horizon/api/v1/*` from **212.38.178.2**; allow that address. Geo-blocking rules need the same exception: the gateway is in the United Kingdom, so a "Germany only" rule blocks it.
+- Is the store behind an HTTP Basic Auth password prompt (typical for staging)? Either exempt the `/horizon/api/` path from the prompt, or enter the username and password on the store in the dashboard (Add / Edit store → *HTTP Basic Auth*). They are stored encrypted and sent only to that store. The access log shows this case as `401` responses to `/horizon/api/v1/...` from the gateway address.
 - Is the TLS cert valid? Self-signed and expired certs are rejected.
 - Common gotcha: redirect from `http://` to `https://`. Set the dashboard's `baseUrl` to the canonical `https://` URL directly.
 
