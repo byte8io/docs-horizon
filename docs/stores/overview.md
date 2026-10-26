@@ -28,9 +28,9 @@ Limits are tier-driven and applied to your account automatically from your subsc
 
 | Tier | Max stores | MCP calls / month | Assistant messages / month |
 |------|------------|-------------------|----------------------------|
-| Starter | 1 | 10,000 | 100 |
-| Pro | 3 | 100,000 | 2,000 |
-| Agency | 15 | 500,000 | 10,000 |
+| Starter | 1 | 10,000 | 500 |
+| Pro | 3 | 100,000 | 3,000 |
+| Agency | 15 | 500,000 | 15,000 |
 | Enterprise | Unlimited | Unlimited | Unlimited |
 
 MCP call quotas are soft caps (see [Usage analytics](/docs/stores/usage-analytics)). The assistant allowance is a hard cap on every plan: past it the widget tells shoppers the assistant is unavailable until the month rolls over. The Pro plan's 14-day free trial runs on Pro limits.
