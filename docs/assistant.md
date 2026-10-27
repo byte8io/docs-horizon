@@ -10,6 +10,8 @@ Horizon includes an **on-site shopping assistant**: a chat widget on your storef
 
 The widget is a self-contained script tag injected through Magento's standard `before.body.end` container, so it works on any theme that renders that container — Luma, Hyvä and custom themes alike — with no template changes.
 
+The widget's own copy — greeting, input placeholder, buttons and service notices — follows the store view's locale: English, German, French, Spanish, Italian and Dutch are built in, and any other locale falls back to English. The assistant's replies always follow the language the shopper writes in, whatever the store locale.
+
 ## Enable it (two switches)
 
 1. **Horizon dashboard → Assistant**: pick the store, toggle **Enabled**, optionally set the assistant's name, accent colour, and custom instructions (tone, policies, greeting; up to 12,000 characters). This generates the store's *publishable key* — you don't need to copy it anywhere.
