@@ -12,7 +12,7 @@ The widget is a self-contained script tag injected through Magento's standard `b
 
 ## Enable it (two switches)
 
-1. **Horizon dashboard → Assistant**: pick the store, toggle **Enabled**, optionally set the assistant's name, accent colour, and custom instructions (tone, policies, greeting). This generates the store's *publishable key* — you don't need to copy it anywhere.
+1. **Horizon dashboard → Assistant**: pick the store, toggle **Enabled**, optionally set the assistant's name, accent colour, and custom instructions (tone, policies, greeting; up to 12,000 characters). This generates the store's *publishable key* — you don't need to copy it anywhere.
 2. **Magento admin → Stores → Configuration → Byte8 → Horizon → AI Shopping Assistant → Enabled = Yes** (requires **Gateway URL** and **API key** set under General). The extension fetches the widget configuration from the gateway automatically and injects the widget on every storefront page.
 
 Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush` to pick up dashboard changes immediately.
