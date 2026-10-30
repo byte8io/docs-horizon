@@ -32,6 +32,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
     'assistant',
+    'ai-readiness',
     {
       type: 'category',
       label: 'Stores & usage',
