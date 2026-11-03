@@ -184,6 +184,10 @@ Everything an agent needs to answer "where are you, do you ship to me, how can I
 
 **Returns:** `store` (name, phone, hours, email, address, VAT number, currency, locale, base URL), `ships_to` (country list or `worldwide`), `shipping_methods[]` and `payment_methods[]` (active carriers and payment methods), `shipping` (1.5+: `free_shipping_from` — the basket value from which delivery is free for the store's own country, resolved from the Free Shipping method, a carrier's own minimum or the first zero-priced table-rate row, DHL Paket included — with the carrier it belongs to, and `minimum_order` from checkout's minimum order amount), `tax` (whether prices include tax, display modes, the address tax is calculated on, and the rates in use per country, region and product class) and `pages[]` — the merchant's policy pages as plain text, chosen in Magento admin under **Knowledge Pages**.
 
+## Write tools
+
+`save_cms_page` and the write-key model are described on their own page: [Write tools](/docs/mcp/write-tools).
+
 ## `search_content`
 
 Keyword search over the store's editorial content: CMS pages and blog posts (buying guides, how-tos, comparisons, FAQs). Blog posts come from Magefan Blog when it is installed; other blog modules can be added as providers.
