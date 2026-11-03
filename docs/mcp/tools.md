@@ -182,7 +182,7 @@ Delivery availability and live carrier rates for a destination, computed on a th
 
 Everything an agent needs to answer "where are you, do you ship to me, how can I pay, what's your returns policy?". No arguments.
 
-**Returns:** `store` (name, phone, hours, email, address, VAT number, currency, locale, base URL), `ships_to` (country list or `worldwide`), `shipping_methods[]` and `payment_methods[]` (active carriers and payment methods), `tax` (whether prices include tax, display modes, the address tax is calculated on, and the rates in use per country, region and product class) and `pages[]` — the merchant's policy pages as plain text, chosen in Magento admin under **Knowledge Pages**.
+**Returns:** `store` (name, phone, hours, email, address, VAT number, currency, locale, base URL), `ships_to` (country list or `worldwide`), `shipping_methods[]` and `payment_methods[]` (active carriers and payment methods), `shipping` (1.5+: `free_shipping_from` — the basket value from which delivery is free for the store's own country, resolved from the Free Shipping method, a carrier's own minimum or the first zero-priced table-rate row, DHL Paket included — with the carrier it belongs to, and `minimum_order` from checkout's minimum order amount), `tax` (whether prices include tax, display modes, the address tax is calculated on, and the rates in use per country, region and product class) and `pages[]` — the merchant's policy pages as plain text, chosen in Magento admin under **Knowledge Pages**.
 
 ## `search_content`
 

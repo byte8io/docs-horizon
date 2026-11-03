@@ -23,7 +23,7 @@ The dashboard generates the API key; the admin field just stores it. Anyone who 
 | Field | Purpose |
 |-------|---------|
 | **Enabled** | Injects the Horizon assistant chat widget on storefront pages. Widget configuration (publishable key, name, colour) is fetched automatically from the gateway using your API key — enable the assistant for the store in your Horizon dashboard first. See [AI Shopping Assistant](/docs/assistant). |
-| **Knowledge Pages** | CMS pages the assistant (and the `get_store_info` tool) may quote when shoppers ask about delivery times, returns, refunds, payment or how to contact you. Leave empty to auto-detect pages whose title or URL key mentions shipping, delivery, returns, FAQ, customer service, contact, terms or payment. Page content is served as plain text. |
+| **Knowledge Pages** | CMS pages the assistant (and the `get_store_info` tool) may quote when shoppers ask about delivery times, returns, refunds, payment or how to contact you. Leave empty to auto-detect pages whose title or URL key mentions shipping, delivery, returns, FAQ, customer service, contact, terms or payment — in English, German (Lieferung, Versand, Zahlung, Widerruf, AGB, Kontakt, Impressum…), French, Spanish, Italian or Dutch (1.5+). Page content is served as plain text. |
 
 ## Delivery Estimates
 

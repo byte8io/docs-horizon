@@ -14,7 +14,7 @@ The widget's own copy — greeting, input placeholder, buttons and service notic
 
 ## Enable it (two switches)
 
-1. **Horizon dashboard → Assistant**: pick the store, toggle **Enabled**, optionally set the assistant's name, accent colour, and custom instructions (tone, policies, greeting; up to 12,000 characters). This generates the store's *publishable key* — you don't need to copy it anywhere.
+1. **Horizon dashboard → Assistant**: pick the store, toggle **Enabled**, optionally set the assistant's name, accent colour, a **welcome message** (the first bubble the widget shows when opened, up to 400 characters, `{name}` becomes the assistant's name; empty = the built-in greeting in the store's language) and custom instructions (tone, policies; up to 12,000 characters). This generates the store's *publishable key* — you don't need to copy it anywhere.
 2. **Magento admin → Stores → Configuration → Byte8 → Horizon → AI Shopping Assistant → Enabled = Yes** (requires **Gateway URL** and **API key** set under General). The extension fetches the widget configuration from the gateway automatically and injects the widget on every storefront page.
 
 Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush` to pick up dashboard changes immediately.
@@ -23,7 +23,7 @@ Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush
 
 - Search products, quote prices and stock from live tool calls — it only states catalog facts returned by your store, and says so when it can't find something. It can recommend best sellers and top-rated products, confirm colours and sizes on configurable products, and quote reviews.
 - Delivery questions — ships-to countries, live carrier rates and estimated arrival dates for a postcode, free-shipping thresholds — from the same shipping engine your checkout uses, with the dates computed by the Magento module from your [Delivery Estimates](/docs/magento-extension/configuration#delivery-estimates) settings.
-- Store questions — contact details, opening hours, payment methods, whether prices include tax, and your returns / delivery / payment policies, quoted from the CMS pages you select as **Knowledge Pages** in Magento admin.
+- Store questions — contact details, opening hours, payment methods, whether prices include tax, and your returns / delivery / payment policies, quoted from the CMS pages you select as **Knowledge Pages** in Magento admin, plus the free-delivery threshold and minimum order value read from your shipping configuration (extension 1.5+).
 - Order status lookup — **only** when the shopper provides both their order number *and* the email used at checkout, matched server-side. The response is limited to status, items, totals, payment status, invoices and credit memos, shipments with tracking numbers and the delivery estimate; names, email addresses and postal addresses are never passed to the model.
 - Follow your **custom instructions** for tone and store policies.
 
