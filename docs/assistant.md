@@ -21,7 +21,11 @@ The widget's own copy — greeting, input placeholder, buttons and service notic
 
 If your storefront shows an age-verification or consent gate first, you can hold the chat widget back until the visitor has passed it — no theme changes needed (extension 1.7+). Under **AI Shopping Assistant** set **Load After Cookie** to the cookie your gate sets (for example `age-confirmation`), optionally **Required Cookie Value** (`true`) when any value should not count, and **Gate Passed Event** if your gate dispatches a `window` event when the visitor passes (for example `ageVerificationCompleted`). Until the cookie exists the page carries only a tiny loader that re-checks every 1.5 seconds; the event makes the widget appear instantly. Leave the fields empty to show the widget on every page.
 
-Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush` to pick up dashboard changes immediately.
+### Where the button sits
+
+The chat button is a labelled pill — "Ask Carlo", "Frag Carlo", in the store view's language — in the bottom-right corner, 24 px from the edges, and the chat panel opens above it. If it overlaps your theme's own back-to-top or cookie button, move it under **AI Shopping Assistant → Widget Position** (bottom right or bottom left), **Bottom Offset** and **Side Offset** (px, up to 400; extension 1.8+).
+
+Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush` to pick up dashboard changes immediately. Browsers cache the widget script itself for 5 minutes, so a change to the widget's look (including after a Horizon release) reaches shoppers within a few minutes; to see it at once, hard-reload the page.
 
 ## Your FAQ
 

@@ -25,7 +25,9 @@ The dashboard generates the API key; the admin field just stores it. Anyone who 
 | **Enabled** | Injects the Horizon assistant chat widget on storefront pages. Widget configuration (publishable key, name, colour) is fetched automatically from the gateway using your API key — enable the assistant for the store in your Horizon dashboard first. See [AI Shopping Assistant](/docs/assistant). |
 | **Write Key** | Optional (1.5+). The agent write key issued under *Agent write access* on the store's page in the dashboard. Only this key can call the `/horizon/api/v1/admin/*` write endpoints; the API Key above stays read-only. Empty = read-only store. |
 | **Write Scopes** | Which writes the write key may perform: `cms:write` (CMS pages), `catalog:write`, `sales:write`. Enforced by the extension on every write; see [Write tools](/docs/mcp/write-tools). |
-| **Knowledge Pages** | CMS pages the assistant (and the `get_store_info` tool) may quote when shoppers ask about delivery times, returns, refunds, payment or how to contact you. Leave empty to auto-detect pages whose title or URL key mentions shipping, delivery, returns, FAQ, customer service, contact, terms or payment — in English, German (Lieferung, Versand, Zahlung, Widerruf, AGB, Kontakt, Impressum…), French, Spanish, Italian or Dutch (1.5+). Page content is served as plain text. A selected page may be **disabled** in Magento (1.7+): it then becomes assistant-only knowledge — the assistant reads it and answers from it but never links it, and shoppers cannot open it. Auto-detection only considers active pages. |
+| **Knowledge Pages** | CMS pages the assistant (and the `get_store_info` tool) may quote when shoppers ask about delivery times, returns, refunds, payment or how to contact you. Leave empty to auto-detect pages whose title or URL key mentions shipping, delivery, returns, FAQ, customer service, contact, terms or payment — in English, German (Lieferung, Versand, Zahlung, Widerruf, AGB, Kontakt, Impressum…), French, Spanish, Italian or Dutch (1.5+). Page content is served as plain text. A selected page may be **disabled** in Magento (1.7+): it then becomes assistant-only knowledge — the assistant reads it and answers from it but never links it, and shoppers cannot open it. Auto-detection only considers active pages. Selecting pages replaces auto-detection, so pick every page the assistant should know. Budget: 12,000 characters per selected page (6,000 per auto-detected page; 1.8+), 24,000 in total — put long FAQ content in the dashboard [FAQ](/docs/assistant#your-faq) instead, which is searched rather than sent whole. |
+| **Load After Cookie / Required Cookie Value / Gate Passed Event** | Hold the widget back until a cookie exists, for age-verification or consent gates (1.7+). See [Age gates and consent walls](/docs/assistant#age-gates-and-consent-walls). |
+| **Widget Position / Bottom Offset / Side Offset** | Corner the chat button sits in (bottom right or bottom left) and its distance in px from the page edges (default 24, max 400; 1.8+). Raise the bottom offset when it overlaps your theme's back-to-top or cookie button. |
 
 ## Delivery Estimates
 
@@ -46,6 +48,9 @@ bin/magento config:set byte8_horizon/general/enabled 1
 bin/magento config:set byte8_horizon/general/api_key 'paste-key-here'
 bin/magento config:set byte8_horizon/general/gateway_url 'https://horizon.byte8.io'
 bin/magento config:set byte8_horizon/assistant/enabled 1
+bin/magento config:set byte8_horizon/assistant/position bottom-right   # or bottom-left
+bin/magento config:set byte8_horizon/assistant/offset_bottom 24
+bin/magento config:set byte8_horizon/assistant/offset_side 24
 bin/magento config:set byte8_horizon/delivery/handling_days 1
 bin/magento config:set byte8_horizon/delivery/business_days 1
 bin/magento cache:flush config
