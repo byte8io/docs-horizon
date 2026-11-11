@@ -32,9 +32,9 @@ Topics are ordered open first, then by how often shoppers hit them.
 
 ## From gap to FAQ entry
 
-1. **Copy FAQ draft** puts every open topic on the clipboard as Markdown: a heading per topic, the shoppers' own wording as the question, and an empty answer line. Paste it into your FAQ page in Magento and fill in the answers.
-2. Make sure the page is one of the assistant's **Knowledge Pages** (*Stores › Configuration › Byte8 › Horizon › AI Shopping Assistant*), or has a URL key or title the auto-detection recognises (FAQ, delivery, returns, payment, contact and their German, French, Spanish, Italian and Dutch equivalents).
-3. **Mark resolved** on the topic. It drops to the bottom of the list. If shoppers ask about it again after that, the topic comes back as **Asked again**, which usually means the page is there but does not actually answer the question.
+1. **Answer in FAQ** on an open topic opens the store's [FAQ](/docs/assistant#your-faq) with a new entry pre-filled: the gap's category, and the shopper's own question as the question. Write the answer in your store's voice and save — the gap is marked resolved in the same step, and the assistant starts using the answer on the next conversation.
+2. **Copy FAQ draft** puts every open topic on the clipboard as Markdown (a heading per topic, the shoppers' wording as the question, an empty answer line) for merchants who keep their FAQ on a CMS page instead. Paste it into the page, fill in the answers, make sure the page is one of the assistant's **Knowledge Pages**, then **Mark resolved**.
+3. Either way, a topic reopens by itself if shoppers ask again after you resolved it — which usually means the answer does not cover the case they have in mind.
 
 ## Privacy
 

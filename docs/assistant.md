@@ -23,11 +23,19 @@ If your storefront shows an age-verification or consent gate first, you can hold
 
 Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush` to pick up dashboard changes immediately.
 
+## Your FAQ
+
+**Dashboard → Store → FAQ** holds the answers your team writes for the questions shoppers ask most. The assistant searches these first (`search_faq`, called alongside the store information) and quotes the best match in your wording, so write each entry as a plain fact in your store's voice — one question, one answer — and add **keywords** for the other ways shoppers phrase it, including the other language. Entries can be switched off without deleting them; a store holds up to 500.
+
+Why a FAQ rather than a page: Knowledge Pages are sent whole on every policy question, which suits four policy pages and not eighty answers. FAQ entries are searched, so only the matching ones reach the model, however many you keep. Facts the assistant reads live — stock, prices, delivery costs, the free-delivery threshold, minimum order — do not belong in the FAQ; they would go stale and contradict the live tools.
+
+The quickest way to fill it is from [Knowledge gaps](/docs/knowledge-gaps): every open topic has an **Answer in FAQ** button that opens a pre-filled entry, and saving it marks the gap resolved.
+
 ## What it can do
 
 - Search products, quote prices and stock from live tool calls — it only states catalog facts returned by your store, and says so when it can't find something. It can recommend best sellers and top-rated products, confirm colours and sizes on configurable products, and quote reviews.
 - Delivery questions — ships-to countries, live carrier rates and estimated arrival dates for a postcode, free-shipping thresholds — from the same shipping engine your checkout uses, with the dates computed by the Magento module from your [Delivery Estimates](/docs/magento-extension/configuration#delivery-estimates) settings.
-- Store questions — contact details, opening hours, payment methods, whether prices include tax, and your returns / delivery / payment policies, quoted from the CMS pages you select as **Knowledge Pages** in Magento admin, plus the free-delivery threshold and minimum order value read from your shipping configuration (extension 1.5+). A Knowledge Page can be a **disabled** CMS page (extension 1.7+) — handy for an FAQ written for the assistant only: it is read, never linked, and not visible on the storefront. Write such a page as plain facts in the store's own voice (one question, one answer), not as example dialogues — pages are data the assistant quotes, while tone and behaviour belong in the custom instructions.
+- Store questions — contact details, opening hours, payment methods, whether prices include tax, and your returns / delivery / payment policies, answered from your FAQ entries first and otherwise quoted from the CMS pages you select as **Knowledge Pages** in Magento admin, plus the free-delivery threshold and minimum order value read from your shipping configuration (extension 1.5+). A Knowledge Page can be a **disabled** CMS page (extension 1.7+) — handy for an FAQ written for the assistant only: it is read, never linked, and not visible on the storefront. Write such a page as plain facts in the store's own voice (one question, one answer), not as example dialogues — pages are data the assistant quotes, while tone and behaviour belong in the custom instructions.
 - Order status lookup — **only** when the shopper provides both their order number *and* the email used at checkout, matched server-side. The response is limited to status, items, totals, payment status, invoices and credit memos, shipments with tracking numbers and the delivery estimate; names, email addresses and postal addresses are never passed to the model.
 - Follow your **custom instructions** for tone and store policies.
 

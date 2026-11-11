@@ -184,6 +184,17 @@ Everything an agent needs to answer "where are you, do you ship to me, how can I
 
 **Returns:** `store` (name, phone, hours, email, address, VAT number, currency, locale, base URL), `ships_to` (country list or `worldwide`), `shipping_methods[]` and `payment_methods[]` (active carriers and payment methods), `shipping` (1.5+: `free_shipping_from` — the basket value from which delivery is free for the store's own country, resolved from the Free Shipping method, a carrier's own minimum or the first zero-priced table-rate row, DHL Paket included — with the carrier it belongs to, and `minimum_order` from checkout's minimum order amount), `tax` (whether prices include tax, display modes, the address tax is calculated on, and the rates in use per country, region and product class) and `pages[]` — the merchant's policy pages as plain text, chosen in Magento admin under **Knowledge Pages**; each has `published` and a `url`, which is `null` for a hand-picked page that is disabled in Magento (assistant-only knowledge, 1.7+).
 
+## `search_faq`
+
+The merchant's own FAQ answers, written in the Horizon dashboard (**Store → FAQ**) and searched rather than dumped: only the best matches come back. Available on every store, no Magento call involved.
+
+| Argument | Type | Notes |
+|----------|------|-------|
+| `query` | string | Key words of the question, in the shopper's language and the store's. |
+| `limit` | integer (optional) | Default 3, max 5. |
+
+**Returns:** `matches[]` (`question`, `answer`, `category`), best first — the merchant's approved wording, to be quoted faithfully — and `total_entries`, the number of enabled entries the store keeps. `0` means the merchant maintains no FAQ here; fall back to `get_store_info`'s policy pages. An empty `matches` with a non-zero total means nothing written covers the question.
+
 ## Write tools
 
 `save_cms_page` and the write-key model are described on their own page: [Write tools](/docs/mcp/write-tools).
