@@ -17,6 +17,10 @@ The widget's own copy — greeting, input placeholder, buttons and service notic
 1. **Horizon dashboard → Assistant**: pick the store, toggle **Enabled**, optionally set the assistant's name, accent colour, a **welcome message** (the first bubble the widget shows when opened, up to 400 characters, `{name}` becomes the assistant's name; empty = the built-in greeting in the store's language) and custom instructions (tone, policies; up to 12,000 characters). This generates the store's *publishable key* — you don't need to copy it anywhere.
 2. **Magento admin → Stores → Configuration → Byte8 → Horizon → AI Shopping Assistant → Enabled = Yes** (requires **Gateway URL** and **API key** set under General). The extension fetches the widget configuration from the gateway automatically and injects the widget on every storefront page.
 
+### Age gates and consent walls
+
+If your storefront shows an age-verification or consent gate first, you can hold the chat widget back until the visitor has passed it — no theme changes needed (extension 1.6+). Under **AI Shopping Assistant** set **Load After Cookie** to the cookie your gate sets (for example `age-confirmation`), optionally **Required Cookie Value** (`true`) when any value should not count, and **Gate Passed Event** if your gate dispatches a `window` event when the visitor passes (for example `ageVerificationCompleted`). Until the cookie exists the page carries only a tiny loader that re-checks every 1.5 seconds; the event makes the widget appear instantly. Leave the fields empty to show the widget on every page.
+
 Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush` to pick up dashboard changes immediately.
 
 ## What it can do
