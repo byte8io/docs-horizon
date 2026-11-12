@@ -1,12 +1,35 @@
 ---
 sidebar_position: 3
 title: Usage analytics
-description: Understand where your MCP calls are going — daily volume, tool mix, per-store breakdown, and quota planning.
+description: Your quotas for the current billing period, usage and assistant tokens per period, daily volume, tool mix and per-store breakdown.
 ---
 
 # Usage analytics
 
-Every MCP tool invocation lands in `usage_logs`. The dashboard's **Usage** page renders that data three ways so you can plan capacity, spot anomalies, and pick the right pricing tier.
+The dashboard's **Usage** page answers three questions: how much of this period's allowance is left, what each billing period consumed (calls, replies, tokens), and where the MCP calls are going (daily volume, tool mix, per store).
+
+## Billing periods, not calendar months
+
+Plans are sold per month and billed on the day you subscribed, so every quota counts from that day to the next renewal — a subscription started on the 20th runs 20th to 20th. Yearly plans get the same monthly windows on their anniversary day. Accounts without a subscription (trials, manual grants) use calendar months in UTC. The **This billing period** card at the top shows the window, the days left, and both quotas:
+
+- **MCP tool calls** — used, allowance, percentage and calls left. A soft cap on paid plans.
+- **Assistant replies** — same, for the [AI Shopping Assistant](/docs/assistant). A hard cap: when it is reached the widget is paused for shoppers until the period resets.
+
+Usage warnings by email (on pace to run out, 80 % used, allowance reached) follow the same window, and the reset date in those emails is your renewal date.
+
+## By billing period
+
+A table of the last six periods, each with MCP calls, conversations, assistant replies and the assistant's tokens: **input** (fresh prompt text the model read), **cached** (prompt text re-read from the prompt cache — the store context and your instructions after the first reply of a conversation; a high share means fast, cheap replies), **output** (the replies themselves) and tokens per reply. Agency accounts see one row per store under each period.
+
+Tokens are shown for information. Your plan is priced per reply, not per token; the figures explain the allowance and show what a long instruction block or a lot of Knowledge Page text costs in context. Tokens are only recorded for the assistant — an MCP client's own model usage is between you and that client.
+
+## Assistant tokens per day
+
+A stacked bar per day — input, cached input, cache writes, output — over the selected 7, 30 or 90 days. A jump in input without a jump in replies usually means the instructions or Knowledge Pages grew; a jump in output means longer answers.
+
+## MCP tool calls
+
+Every MCP tool invocation lands in `usage_logs`. The lower half of the page renders that data three ways so you can plan capacity, spot anomalies, and pick the right pricing tier.
 
 ## What's tracked
 
@@ -54,12 +77,7 @@ A pie chart breaking down call volume across your connected stores. Useful for A
 
 ## Quota & overage
 
-Your **account's** current month sits against the plan's monthly cap (the quota is account-wide across all your stores; the per-store view shows where the calls came from). The dashboard shows:
-
-- **Used** — calls made this month.
-- **Quota** — monthly cap.
-- **Remaining** — quota minus used.
-- **Overage** — calls beyond quota.
+Your **account's** current period sits against the plan's monthly cap (the quota is account-wide across all your stores; the per-store view shows where the calls came from). The dashboard shows used, allowance, percentage and calls left.
 
 When usage approaches the quota, the dashboard surfaces a warning. Past 100%, calls continue and the excess is tracked.
 
@@ -67,11 +85,13 @@ Overage pricing is $5 per 1,000 calls (see [pricing](https://byte8.io/products/h
 
 ## Reading the data programmatically
 
-Three GraphQL queries surface the same data:
+Five GraphQL queries surface the same data:
 
+- `rateLimitStatus` — current period usage vs quota, with `periodStart`, `periodEnd` and `daysLeft`.
+- `usagePeriods(months: Int)` — per billing period (newest first, up to 12): MCP calls, conversations, replies, input / cached / cache-write / output tokens, per store.
+- `assistantTokensDaily(days: Int, storeId: ID)` — assistant tokens and replies per day.
 - `usageAnalytics(days: Int)` — aggregate across all stores. Returns daily, per-tool, per-store rollups.
 - `storeUsageAnalytics(storeId: ID!, days: Int)` — same shape but scoped to one store.
-- `rateLimitStatus` — current month usage vs quota for billing-tier decisions.
 
 See [GraphQL API](/docs/api/graphql) for the full type definitions.
 

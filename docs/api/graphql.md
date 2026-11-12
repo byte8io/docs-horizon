@@ -38,7 +38,9 @@ type Query {
   # Usage
   usageAnalytics(days: Int): UsageAnalytics!
   storeUsageAnalytics(storeId: ID!, days: Int): UsageAnalytics!
-  rateLimitStatus: RateLimitInfo!
+  rateLimitStatus: RateLimitInfo!            # current billing period: used / limit, periodStart, periodEnd, daysLeft
+  usagePeriods(months: Int): [UsagePeriod!]! # per billing period: calls, replies, conversations, tokens, per store
+  assistantTokensDaily(days: Int, storeId: ID): [DailyAssistantTokens!]!
 
   # AI Shopping Assistant
   assistantSettings(storeId: ID!): AssistantSettings
@@ -175,6 +177,20 @@ mutation {
 mutation {
   rotateStoreApiKey(id: "abc-123-def-456") {
     apiKey      # new key — old one is dead
+  }
+}
+```
+
+### Usage per billing period
+
+```graphql
+query {
+  rateLimitStatus { periodStart periodEnd daysLeft currentUsage monthlyLimit assistantCurrentUsage assistantMonthlyLimit }
+  usagePeriods(months: 6) {
+    periodStart periodEnd current
+    mcpCalls conversations assistantReplies
+    inputTokens cacheReadTokens cacheWriteTokens outputTokens
+    byStore { storeName mcpCalls assistantReplies inputTokens outputTokens }
   }
 }
 ```
