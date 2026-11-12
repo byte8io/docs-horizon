@@ -31,13 +31,14 @@ The dashboard generates the API key; the admin field just stores it. Anyone who 
 
 ## Delivery Estimates
 
-These settings let the assistant and the `get_order` / `estimate_shipping` tools say roughly when an order will arrive. The module computes the dates in the store timezone; the AI only reads them.
+These settings let the assistant and the `get_order` / `estimate_shipping` tools say roughly when an order will arrive. The module computes the dates in the store timezone; the AI only reads them, or only the day counts if that is what you choose to show.
 
 | Field | Purpose |
 |-------|---------|
 | **Handling Time (days)** | Days between an order being placed and being dispatched (default 1). Used for orders that haven't shipped yet and for quotes to new shoppers. |
-| **Count Business Days Only** | `Yes` (default) skips Saturdays and Sundays when adding handling and transit days. |
-| **Transit Times** | Min/max days in transit per carrier, optionally per method code (e.g. `express`). When a carrier has no row, the module falls back to a time written in the method title, such as "Standard Delivery (3-5 days)"; otherwise it gives no date. |
+| **Delivery Days** | Which days count when adding handling and transit days: `Monday to Friday` (default), `Monday to Saturday` for carriers that deliver on Saturdays (so a Thursday dispatch with 1–2 days lands on Friday or Saturday, not Monday), or `Every day`. Replaces the earlier yes/no "Count Business Days Only" switch; a stored `Yes` means Monday to Friday. (1.9+) |
+| **Tell Shoppers** | `Arrival dates` (default): the assistant quotes the computed range, "between 16 and 17 November". `Number of days only`: the dates stay in Magento and the assistant quotes the day counts, "1 to 2 business days after dispatch", and will not name a day even when asked. Late orders are still detected either way. (1.9+) |
+| **Transit Times** | Min/max days in transit per carrier, optionally per method code (e.g. `express`). Enter the carrier's own transit time here, not your dispatch time — that is Handling Time. When a carrier has no row, the module falls back to a time written in the method title, such as "Standard Delivery (3-5 days)"; otherwise it gives no estimate. |
 
 ## CLI
 

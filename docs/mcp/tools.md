@@ -176,7 +176,7 @@ Delivery availability and live carrier rates for a destination, computed on a th
 | `sku` | string (optional) | Product to quote. Omit for a destination-only check. |
 | `qty` | number (optional) | Default 1, capped at 100. |
 
-**Returns:** `ships_to` (whether the store delivers to that country), `requires_shipping`, `methods[]` (carrier and method titles, `price`, transit days and an `estimated_delivery` date range when the merchant has configured [Delivery Estimates](/docs/magento-extension/configuration#delivery-estimates)), `unavailable[]` (carriers that declined with their message), `free_shipping_from` and `free_shipping_reason` (threshold or cart rule), `currency`, `subtotal`, `handling_days`.
+**Returns:** `ships_to` (whether the store delivers to that country), `requires_shipping`, `methods[]` (carrier and method titles, `price`, transit days, `delivery_days` and an `estimated_delivery` date range when the merchant has configured [Delivery Estimates](/docs/magento-extension/configuration#delivery-estimates) and shows dates; `estimate_format` is `days` when they show day counts only), `unavailable[]` (carriers that declined with their message), `free_shipping_from` and `free_shipping_reason` (threshold or cart rule), `currency`, `subtotal`, `handling_days`.
 
 ## `get_store_info`
 
@@ -254,7 +254,7 @@ Full detail for a single order.
 - `payment` — `status` (`paid`, `awaiting_payment`, `partially_refunded`, `refunded`, …), `total_paid`, `total_due`, `total_refunded`, `paid_at`.
 - `invoices[]` and `refunds[]` (credit memos) with increment IDs, dates, states and totals; `canceled_at` when the order was cancelled.
 - `shipments[]` with carrier and tracking numbers, `fulfilment_status` (`unshipped`, `partially_shipped`, `shipped`), `shipped_at`.
-- `delivery_estimate` — earliest and latest arrival dates computed by the Magento module from the merchant's handling time and per-carrier transit times, with `is_late` set when the latest date has passed without a shipment.
+- `delivery_estimate` — earliest and latest arrival dates computed by the Magento module from the merchant's handling time and per-carrier transit times, with `is_late` set when the latest date has passed without a shipment. `delivery_days` says which days were counted (`mon_fri`, `mon_sat`, `calendar`); when the merchant shows day counts only, `estimate_format` is `days` and the dates are omitted while `is_late` is still computed.
 - `last_comment` — the most recent customer-visible order comment.
 
 Useful for *"where's my order?"* self-service flows.
