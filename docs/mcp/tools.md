@@ -199,6 +199,10 @@ The merchant's own FAQ answers, written in the Horizon dashboard (**Store → FA
 
 `save_cms_page` and the write-key model are described on their own page: [Write tools](/docs/mcp/write-tools).
 
+## Integration diagnostics
+
+The `integration_*` tools and the diagnostics key (`hzd_…`) for troubleshooting installed integrations such as the PlentyONE connector are described on their own page: [Integration diagnostics](/docs/mcp/diagnostics).
+
 ## `search_content`
 
 Keyword search over the store's editorial content: CMS pages and blog posts (buying guides, how-tos, comparisons, FAQs). Blog posts come from Magefan Blog when it is installed; other blog modules can be added as providers.

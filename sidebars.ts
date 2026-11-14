@@ -30,6 +30,7 @@ const sidebars: SidebarsConfig = {
         'mcp/connecting-claude',
         'mcp/tools',
         'mcp/write-tools',
+        'mcp/diagnostics',
       ],
     },
     'assistant',
