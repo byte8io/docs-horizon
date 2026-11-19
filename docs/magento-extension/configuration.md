@@ -36,9 +36,24 @@ These settings let the assistant and the `get_order` / `estimate_shipping` tools
 | Field | Purpose |
 |-------|---------|
 | **Handling Time (days)** | Days between an order being placed and being dispatched (default 1). Used for orders that haven't shipped yet and for quotes to new shoppers. |
+| **Handling Time, Up To (days)** | Optional long end when dispatch takes a range (1.10+): 2 above and 3 here means "2 to 3 days". The earliest arrival counts from the short end, the latest from the long end. Leave empty for a fixed handling time. |
+| **Tell Shoppers, Slow Items** | For orders and quotes holding a product with its own, longer handling time (see below; 1.10+). `Number of days only` (default): the assistant never names an arrival date for those orders, before or after dispatch, while other orders still get dates. `Arrival dates`: they are treated like any other order. Shown when **Tell Shoppers** is `Arrival dates`. |
 | **Delivery Days** | Which days count when adding handling and transit days: `Monday to Friday` (default), `Monday to Saturday` for carriers that deliver on Saturdays (so a Thursday dispatch with 1–2 days lands on Friday or Saturday, not Monday), or `Every day`. Replaces the earlier yes/no "Count Business Days Only" switch; a stored `Yes` means Monday to Friday. (1.9+) |
 | **Tell Shoppers** | `Arrival dates` (default): the assistant quotes the computed range, "between 16 and 17 November". `Number of days only`: the dates stay in Magento and the assistant quotes the day counts, "1 to 2 business days after dispatch", and will not name a day even when asked. Late orders are still detected either way. (1.9+) |
 | **Transit Times** | Min/max days in transit per carrier, optionally per method code (e.g. `express`). Enter the carrier's own transit time here, not your dispatch time — that is Handling Time. When a carrier has no row, the module falls back to a time written in the method title, such as "Standard Delivery (3-5 days)"; otherwise it gives no estimate. |
+
+### Products with their own handling time
+
+Some products leave later than the rest of the catalogue: made to order, sent by a supplier, assembled on request. From 1.10 every product has two attributes in the **Delivery Estimates** group of the product form:
+
+| Attribute | Code | Purpose |
+|-----------|------|---------|
+| **Handling Time, From (days)** | `byte8_handling_days_min` | Days until this product is dispatched. Empty = the store's handling time. |
+| **Handling Time, Up To (days)** | `byte8_handling_days_max` | Long end of the range, e.g. 3 and 5 for "3 to 5 days". Empty = a fixed number of days. |
+
+Set them on one product, or on many at once with **Catalog → Products → Actions → Update attributes**. A value on a configurable product covers all its variants unless a variant has its own.
+
+An order waits for its slowest item, so one such product sets the handling time of the whole order, mixed baskets included. The order's `delivery_estimate` then carries the longer range in `handling_min_days` / `handling_max_days`, `extended_handling: true` and the SKUs responsible in `extended_handling_skus`, and the assistant tells the shopper the order ships once that item is ready. With **Tell Shoppers, Slow Items** on `Number of days only`, `estimate_format` is `days` for that order and no arrival date is sent. `estimate_shipping` answers the same way for a single product, so a shopper asking before buying hears the same time.
 
 ## CLI
 
@@ -53,6 +68,8 @@ bin/magento config:set byte8_horizon/assistant/position bottom-right   # or bott
 bin/magento config:set byte8_horizon/assistant/offset_bottom 24
 bin/magento config:set byte8_horizon/assistant/offset_side 24
 bin/magento config:set byte8_horizon/delivery/handling_days 1
+bin/magento config:set byte8_horizon/delivery/handling_days_max 3   # optional: "1 to 3 days"
+bin/magento config:set byte8_horizon/delivery/slow_item_format days  # or dates
 bin/magento config:set byte8_horizon/delivery/business_days 1
 bin/magento cache:flush config
 ```
