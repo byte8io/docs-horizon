@@ -58,6 +58,33 @@ The quickest way to fill it is from [Knowledge gaps](/docs/knowledge-gaps): ever
 - Wrong order-number/email combinations return a neutral "not found" — order numbers can't be probed.
 - Configuration problems on your side (a carrier that fails, a cart rule that makes shipping free below the threshold) are never described to shoppers as bugs; the assistant answers with what it can confirm and points to your contact channels for the rest.
 
+## Bot protection
+
+A chat box on a public page gets found by scripts, and every reply they draw counts against your allowance. **Dashboard → Assistant → Protection** has five controls. Shoppers should never notice the first four.
+
+| Control | What it does | Default |
+|---|---|---|
+| **Limit messages per visitor** | 30 messages an hour and 80 a day, 4 new conversations an hour and 10 a day, per visitor. Far above what a shopper sends. | On |
+| **Browser check** | Confirms the message comes from a real browser, with Cloudflare Turnstile. Invisible for nearly everyone; a few visitors are asked to tick a box. *Only when a visitor would be refused* runs it in place of a refusal; *Every visitor* runs it once before the first message. | Off |
+| **Automated traffic** | Looks for signs of a script: the same opening line from many sessions, many sessions from one visitor, text that was never typed. *Mark* labels the conversation "Likely automated" and still answers; *Don't answer* refuses it (with the browser check on, the visitor is checked first and answered if they pass). | Mark |
+| **Email on an unusually busy day** | One email when a day reaches twice your store's usual number of replies (the median of its active days in the last two weeks, and never below 40). | On |
+| **Daily reply cap** | Optional ceiling. Once the assistant has sent that many replies in a day (UTC) it pauses until the next day and you are emailed. | None |
+
+Without the browser check, a "visitor" is a network address, so people behind one office or mobile network share an allowance. A visitor who passes the check gets an allowance of their own, which is the main reason to switch it on.
+
+A refused shopper sees a short notice in their own language that the message limit is reached for now and to contact the shop directly. The card also shows the last seven days: how many visitors were refused, checked, or marked as automated, so you can tell whether a setting is catching scripts or people.
+
+### Browser check and your privacy policy
+
+The browser check is [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/). It loads only for visitors who are checked: nobody with the setting *Off*, only visitors at a limit with *Only when a visitor would be refused*, every visitor who opens the chat with *Every visitor*. It sets no cookies. It is still a third-party service that receives the visitor's IP address and browser details, so before you switch it on:
+
+- name Cloudflare Turnstile in your privacy policy as a processor used to protect the chat from automated abuse (legitimate interest, Art. 6(1)(f) GDPR, is the usual basis; ask your own adviser);
+- link Cloudflare's [privacy policy](https://www.cloudflare.com/privacypolicy/) and [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
+
+The check runs in a frame served from `horizon.byte8.io`, so your storefront never loads Cloudflare scripts itself. Extension 1.10 or later allows that frame in the storefront's Content Security Policy; on an older extension, pages with an enforced policy (the checkout) block it and the check cannot complete there.
+
+To tell visitors apart Horizon stores a keyed hash of the network address with each conversation. The key changes every day, so the hash separates visitors within one day and cannot be turned back into an address or followed across days. The address itself is never stored.
+
 ## Transcripts & usage
 
 **Dashboard → Assistant → Conversations** lists every conversation with the full transcript, which tools the assistant called, the model used and token usage. Assistant messages are metered separately from MCP API calls, against your plan's monthly allowance (Starter 500, Pro 3,000, Agency 15,000, Enterprise unlimited). The allowance is a hard cap: once reached, the widget answers shoppers with a short "unavailable this month" message until the month rolls over or you upgrade. The dashboard overview shows how much of it you have used.
@@ -66,4 +93,4 @@ You are emailed as the allowance runs down, once per threshold per month: when t
 
 ## GraphQL
 
-Settings and transcripts are scriptable via the [admin API](/docs/api/graphql): `assistantSettings`, `conversations` (cursor-paginated), `conversation`, `updateAssistantSettings`, and `rotateAssistantKey` (returns the publishable key — shown once).
+Settings and transcripts are scriptable via the [admin API](/docs/api/graphql): `assistantSettings` (including the protection settings), `assistantProtection` (what was refused or checked lately), `conversations` (cursor-paginated), `conversation`, `updateAssistantSettings`, and `rotateAssistantKey` (returns the publishable key — shown once).
