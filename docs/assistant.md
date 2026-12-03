@@ -67,8 +67,8 @@ A chat box on a public page gets found by scripts, and every reply they draw cou
 | **Limit messages per visitor** | 30 messages an hour and 80 a day, 4 new conversations an hour and 10 a day, per visitor. Far above what a shopper sends. | On |
 | **Browser check** | Confirms the message comes from a real browser, with Cloudflare Turnstile. Invisible for nearly everyone; a few visitors are asked to tick a box. *Only when a visitor would be refused* runs it in place of a refusal; *Every visitor* runs it once before the first message. | Off |
 | **Automated traffic** | Looks for signs of a script: the same opening line from many sessions, many sessions from one visitor, text that was never typed. *Mark* labels the conversation "Likely automated" and still answers; *Don't answer* refuses it (with the browser check on, the visitor is checked first and answered if they pass). | Mark |
-| **Email on an unusually busy day** | One email when a day reaches twice your store's usual number of replies (the median of its active days in the last two weeks, and never below 40). | On |
-| **Daily reply cap** | Optional ceiling. Once the assistant has sent that many replies in a day (UTC) it pauses until the next day and you are emailed. | None |
+| **Email on an unusually busy day** | One email when a day reaches twice your store's usual number of replies (the median of its active days in the last two weeks, and never below 40). It goes to the store's owner and to everyone on the store's team who has store alerts switched on (see [Teams and email notifications](/docs/stores/teams)). | On |
+| **Daily reply cap** | Optional ceiling. Once the assistant has sent that many replies in a day (UTC) it pauses until the next day and the same people are emailed. | None |
 
 Without the browser check, a "visitor" is a network address, so people behind one office or mobile network share an allowance. A visitor who passes the check gets an allowance of their own, which is the main reason to switch it on.
 

@@ -29,8 +29,9 @@ This is **separate from** the MCP bearer key. The admin API authorises *you the 
 ```graphql
 type Query {
   # Stores
-  stores: [Store!]!
+  stores: [Store!]!                          # your own stores and those shared with an organisation you belong to
   store(id: ID!): Store
+  myOrganizations: [MyOrganization!]!        # id, name, role, canShare
 
   # Dashboard rollups
   dashboardStats: DashboardStats!
@@ -46,6 +47,9 @@ type Query {
   assistantSettings(storeId: ID!): AssistantSettings
   conversations(storeId: ID!, first: Int, after: String): ConversationConnection!
   conversation(id: ID!): ConversationDetail
+
+  # Email switches of the signed-in person
+  emailPreferences: EmailPreferences!        # storeAlerts, monthlySummary
 }
 ```
 
@@ -58,6 +62,11 @@ type Mutation {
   deleteStore(id: ID!): Boolean!
   testStoreConnection(id: ID!): StoreConnectionStatus!
   rotateStoreApiKey(id: ID!): StoreWithApiKey!
+  shareStore(id: ID!, organizationId: ID): Store!   # store owner only; null makes the store private again
+
+  # Email switches of the signed-in person
+  setStoreAlerts(enabled: Boolean!): EmailPreferences!
+  setMonthlySummary(enabled: Boolean!): EmailPreferences!
 
   # AI Shopping Assistant
   updateAssistantSettings(storeId: ID!, input: UpdateAssistantSettingsInput!): AssistantSettings!
@@ -73,6 +82,10 @@ type Store {
   name: String!
   baseUrl: String!
   isActive: Boolean!
+  organizationId: ID        # null = private to its owner
+  organizationName: String
+  myRole: String!           # owner | admin | member
+  canManage: Boolean!       # false for a member: every mutation on the store returns FORBIDDEN
   createdAt: String!
   updatedAt: String!
 }

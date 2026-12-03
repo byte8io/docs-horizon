@@ -43,6 +43,7 @@ const sidebars: SidebarsConfig = {
         'stores/overview',
         'stores/api-keys',
         'stores/usage-analytics',
+        'stores/teams',
       ],
     },
     {

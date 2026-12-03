@@ -20,7 +20,9 @@ The dashboard surfaces:
 - **Connection state** — result of the last **Test connection** run: reachable or not, the Magento version and the extension version the store reported.
 - **Usage** — this store's share of the calls made this month (the quota itself is account-wide; see [Usage analytics](/docs/stores/usage-analytics)).
 
-Internally, each row lives in the `stores` table of `byte8_horizon`, scoped to your `user_id`. All MCP traffic and usage logs join through this row.
+Internally, each row lives in the `stores` table of `byte8_horizon`, owned by your `user_id`. All MCP traffic and usage logs join through this row.
+
+A store is visible to its owner only until the owner shares it with an organisation; see [Teams and email notifications](/docs/stores/teams) for roles and for who receives which email.
 
 ## Plan limits
 
@@ -33,7 +35,7 @@ Limits are tier-driven and applied to your account automatically from your subsc
 | Agency | 15 | 500,000 | 15,000 |
 | Enterprise | Unlimited | Unlimited | Unlimited |
 
-The account owner is emailed when a monthly allowance is on course to run out, at 80 % used and when it is reached — once per threshold per month, for MCP calls and assistant messages alike.
+The account owner is emailed when a monthly allowance is on course to run out, at 80 % used and when it is reached — once per threshold per month, for MCP calls and assistant messages alike. These warnings go to the owner even when the store is shared with a team.
 
 MCP call quotas are soft caps (see [Usage analytics](/docs/stores/usage-analytics)). The assistant allowance is a hard cap on every plan: past it the widget tells shoppers the assistant is unavailable until the month rolls over. The Pro plan's 14-day free trial runs on Pro limits.
 
