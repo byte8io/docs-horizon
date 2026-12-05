@@ -85,9 +85,24 @@ The check runs in a frame served from `horizon.byte8.io`, so your storefront nev
 
 To tell visitors apart Horizon stores a keyed hash of the network address with each conversation. The key changes every day, so the hash separates visitors within one day and cannot be turned back into an address or followed across days. The address itself is never stored.
 
+## Data retention
+
+Conversations are not kept forever. **Dashboard → Assistant → Data retention** sets how long: 30, 60, 90 or 180 days, or one year. The default is 90 days.
+
+Once a message is older than that, Horizon deletes it for good: the shopper's text, the assistant's reply and anything the assistant looked up to answer, such as an order status. A conversation whose last message is that old is deleted whole, with its session id and visitor hash. Bot-protection records of the same age go too. The delete runs every hour, and shortening the period removes what is now too old at the next run.
+
+What is kept is a count: one row per reply with the store, the time and nothing about the shopper or what was said. Your usage figures and invoices are built from it.
+
+Two things follow from the period you choose:
+
+- **Conversations**, **Knowledge gaps** and the token figures on the usage pages only reach back as far as the conversations do.
+- State the same period in your privacy policy, where you describe the chat.
+
+Our nightly database backups are kept for 30 days, so a deleted conversation leaves the last backup up to 30 days after it leaves the live system.
+
 ## Transcripts & usage
 
-**Dashboard → Assistant → Conversations** lists every conversation with the full transcript, which tools the assistant called, the model used and token usage. Assistant messages are metered separately from MCP API calls, against your plan's monthly allowance (Starter 500, Pro 3,000, Agency 15,000, Enterprise unlimited). The allowance is a hard cap: once reached, the widget answers shoppers with a short "unavailable this month" message until the month rolls over or you upgrade. The dashboard overview shows how much of it you have used.
+**Dashboard → Assistant → Conversations** lists every conversation still within the store's [retention period](#data-retention) with the full transcript, which tools the assistant called, the model used and token usage. Assistant messages are metered separately from MCP API calls, against your plan's monthly allowance (Starter 500, Pro 3,000, Agency 15,000, Enterprise unlimited). The allowance is a hard cap: once reached, the widget answers shoppers with a short "unavailable this month" message until the month rolls over or you upgrade. The dashboard overview shows how much of it you have used.
 
 You are emailed as the allowance runs down, once per threshold per month: when the month-end projection from your current pace overshoots the allowance (from the 5th of the month, once a quarter is used), at 80 % used, and when it is reached. The same applies to MCP tool calls. Each email shows the figures, the reset date and the next plan up.
 
