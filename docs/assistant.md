@@ -100,6 +100,14 @@ Two things follow from the period you choose:
 
 Our nightly database backups are kept for 30 days, so a deleted conversation leaves the last backup up to 30 days after it leaves the live system.
 
+## Data processing agreement
+
+If your shop serves customers in the EU or the UK, data protection law (Art. 28 GDPR) requires a written agreement between your company and Byte8, because the assistant processes your shoppers' messages on your behalf. In German this is the *Auftragsverarbeitungsvertrag* (AVV).
+
+The store's owner accepts it once under **Account → Data processing** at [app.byte8.io/account/data-processing](https://app.byte8.io/account/data-processing). It is offered in English and German; the language you accept is the binding one. Afterwards the page shows who accepted which version and when, and prints the agreement with that record. A confirmation is emailed to the account address. Team members invited to a store do not accept it.
+
+The companies Byte8 uses to run the assistant are listed at [byte8.io/legal/subprocessors](https://byte8.io/legal/subprocessors). Before one is added or replaced, every account owner is emailed at least 30 days in advance and can object within 14 days.
+
 ## Transcripts & usage
 
 **Dashboard → Assistant → Conversations** lists every conversation still within the store's [retention period](#data-retention) with the full transcript, which tools the assistant called, the model used and token usage. Assistant messages are metered separately from MCP API calls, against your plan's monthly allowance (Starter 500, Pro 3,000, Agency 15,000, Enterprise unlimited). The allowance is a hard cap: once reached, the widget answers shoppers with a short "unavailable this month" message until the month rolls over or you upgrade. The dashboard overview shows how much of it you have used.
