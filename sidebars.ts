@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
     },
     'assistant',
     'knowledge-gaps',
+    'site-issues',
     'ai-readiness',
     {
       type: 'category',
