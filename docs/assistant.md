@@ -45,9 +45,20 @@ The quickest way to fill it is from [Knowledge gaps](/docs/knowledge-gaps): ever
 
 - **Guides and articles.** For how-to and "which should I choose" questions it searches your CMS pages and blog posts (Magefan Blog is supported out of the box, module 1.4+), reads the best match and answers from it with a link to the article. It never claims you have no blog without searching.
 
+## Add to basket
+
+With extension **1.11 or later**, the assistant can show an **Add to basket** button under a product the shopper wants. It is on by default and has its own switch: **Stores → Configuration → Byte8 → Horizon → AI Shopping Assistant → Add to Basket in Chat**.
+
+- **The shopper adds, not the assistant.** The assistant only offers the button. The product goes into the basket when the shopper presses it, in their own session, through your store's normal add-to-basket: stock, minimum and maximum quantities, price rules and tracking all apply. The assistant is told never to say it added something.
+- **Products with options.** For sizes and colours the assistant asks which one the shopper wants first. Bundles, grouped products and products with required custom options are not offered; the assistant links to the product page instead.
+- **What you see.** **Assistant → Sales from the chat** shows, for the last 30 days, how often the button was pressed, the orders placed from those baskets, the value of the added products and the order totals, with a link to the conversation while it is still kept. Figures arrive within about five minutes (the extension reports them from Magento cron).
+- **What is sent to Horizon.** The product and quantity added, and for an order its number, total and the added lines. No name, address, email address or payment data.
+
+Checkout stays in your store: the assistant cannot place orders, apply discounts or take payment.
+
 ## What it deliberately can't do
 
-- No cart, checkout, refunds, or order changes — it's read-only and says so, directing shoppers to your contact channels.
+- No checkout, payment, discounts, refunds, or order changes. It cannot put anything in a basket by itself; with [Add to basket](#add-to-basket) it can only offer a button the shopper presses.
 - No access to customer accounts or order lists — the two-field order lookup is the only order surface.
 - Off-topic questions are politely declined.
 
