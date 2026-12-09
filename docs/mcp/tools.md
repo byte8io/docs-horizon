@@ -178,6 +178,29 @@ Delivery availability and live carrier rates for a destination, computed on a th
 
 **Returns:** `ships_to` (whether the store delivers to that country), `requires_shipping`, `methods[]` (carrier and method titles, `price`, transit days, `delivery_days` and an `estimated_delivery` date range when the merchant has configured [Delivery Estimates](/docs/magento-extension/configuration#delivery-estimates) and shows dates; `estimate_format` is `days` when they show day counts only), `unavailable[]` (carriers that declined with their message), `free_shipping_from` and `free_shipping_reason` (threshold or cart rule), `currency`, `subtotal`, `handling_days` plus the `handling_min_days` / `handling_max_days` range and `extended_handling` for the quoted product (module 1.10+).
 
+## `create_cart_link`
+
+Puts products together for a shopper and returns a link. When the shopper opens the link, the products are added to **their own basket** on the store and they land on the basket page, where they check out and pay as usual. Needs extension **1.12 or later**; available with the read key and the write key.
+
+The agent never touches a basket, reserves stock or places an order. The call only asks the store to check the lines and keep them behind the link.
+
+| Argument | Type | Notes |
+|----------|------|-------|
+| `items` | array | The complete basket, 1 to 20 lines. |
+| `items[].sku` | string | Exact SKU from `search_products` or `get_product`. |
+| `items[].qty` | number (optional) | Default 1, capped at 99. |
+| `items[].options` | object (optional) | For a configurable product: option code to chosen value as listed in the product's `options`, e.g. `{"size": "M", "color": "Blue"}`. A variant's own SKU also works. |
+
+**Returns:** `ok`, and when every line can be bought as described: `url` (the link for the shopper), `expires_at` (seven days), `lines[]` (`sku`, `name`, `qty`, `unit_price`, `row_total`, `options`), `subtotal` and `currency`. Prices are catalogue prices: before delivery, and before any discount or customer price the store applies in the basket. Use `estimate_shipping` for delivery cost.
+
+When a line cannot be bought (unknown or disabled product, out of stock, an option missing or not offered), `ok` is `false`, `problems[]` says why per line (`line`, `sku`, `message`) and no link is made. Fix the list and call again.
+
+- **Changing a basket:** call again with the full new list and give the shopper the new link.
+- **Opening a link twice** in the same browser session adds the products once.
+- **Bundles, grouped products and products with required custom options** are refused; give the shopper the product page link instead.
+- **Switching it off:** **Stores → Configuration → Byte8 → Horizon → General Settings → Basket Links for AI Agents**. The tool then answers that the merchant has switched basket links off.
+- **What you see:** orders that include a product from a link are counted in the dashboard under **Assistant → Sales from the chat and agents**, marked "Agent link".
+
 ## `get_store_info`
 
 Everything an agent needs to answer "where are you, do you ship to me, how can I pay, what's your returns policy?". No arguments.

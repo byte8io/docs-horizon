@@ -51,10 +51,12 @@ With extension **1.11 or later**, the assistant can show an **Add to basket** bu
 
 - **The shopper adds, not the assistant.** The assistant only offers the button. The product goes into the basket when the shopper presses it, in their own session, through your store's normal add-to-basket: stock, minimum and maximum quantities, price rules and tracking all apply. The assistant is told never to say it added something.
 - **Products with options.** For sizes and colours the assistant asks which one the shopper wants first. Bundles, grouped products and products with required custom options are not offered; the assistant links to the product page instead.
-- **What you see.** **Assistant → Sales from the chat** shows, for the last 30 days, how often the button was pressed, the orders placed from those baskets, the value of the added products and the order totals, with a link to the conversation while it is still kept. Figures arrive within about five minutes (the extension reports them from Magento cron).
+- **What you see.** **Assistant → Sales from the chat and agents** shows, for the last 30 days, how often the button was pressed, the orders placed from those baskets, the value of the added products and the order totals, with a link to the conversation while it is still kept. Figures arrive within about five minutes (the extension reports them from Magento cron).
 - **What is sent to Horizon.** The product and quantity added, and for an order its number, total and the added lines. No name, address, email address or payment data.
 
 Checkout stays in your store: the assistant cannot place orders, apply discounts or take payment.
+
+AI agents that connect over MCP (ChatGPT, Claude and others) have their own way to hand a basket to a shopper: the [`create_cart_link`](/docs/mcp/tools#create_cart_link) tool. Its orders appear in the same card, marked "Agent link".
 
 ## What it deliberately can't do
 

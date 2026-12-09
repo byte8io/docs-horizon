@@ -30,6 +30,7 @@ Out of the box, agents get eleven tools that map cleanly onto a Magento storefro
 | `get_categories` | Walk the category tree to ground a recommendation. |
 | `get_inventory` | Read MSI source stock before promising delivery. |
 | `estimate_shipping` | Live carrier rates and delivery availability for a SKU to a country and postcode. |
+| `create_cart_link` | "Put those two in a basket for me." Returns a link that adds the products to the shopper's own basket; they check out on your store. |
 | `get_store_info` | Contact details, ships-to countries, carriers, payment methods, tax settings and policy pages. |
 | `get_orders` | Customer self-service: "where's my order?" |
 | `get_order` | Drill into a specific increment ID — items, payment, shipments, tracking, delivery estimate. |
