@@ -1,14 +1,15 @@
 ---
 sidebar_position: 2
 title: Webhooks
-description: Catalog invalidation webhooks pushed from the Magento extension to the Horizon gateway.
+description: The two kinds of webhook in Horizon. Catalog invalidation from the Magento extension to the gateway, and site issue events from Horizon to your own tools.
 ---
 
 # Webhooks
 
-Horizon uses webhooks in one direction: **from your Magento store to the Horizon gateway**, to tell the gateway when catalog data changes.
+Horizon uses webhooks in two directions:
 
-You don't need to wire anything up yourself — the Magento extension fires these automatically whenever **Gateway URL** is configured. This page exists so you can debug what's flying around if something looks off.
+- **From your Magento store to the Horizon gateway**, to tell the gateway when catalog data changes. The Magento extension fires these automatically whenever **Gateway URL** is configured; this page describes them so you can debug what is sent.
+- **From Horizon to an address of yours**, when shoppers report a fault on your site. You set this one up yourself; see [Site issue webhook](#site-issue-webhook) below.
 
 ## Catalog invalidation
 
@@ -50,16 +51,22 @@ Today: acknowledges and logs the event. The gateway currently reads your catalog
 
 If the gateway is briefly unreachable (deploy in progress, DNS hiccup), the extension logs a warning and moves on — no retry, and the save on the Magento side is never blocked. Since tool calls read live data, a missed webhook has no correctness impact today.
 
-## Inbound webhooks (coming soon)
+## Site issue webhook
 
-The reverse direction — **gateway → merchant** — is on the [roadmap](https://byte8.io/products/horizon):
+Horizon posts a signed JSON message to an `https://` address of yours when a [site issue](/docs/site-issues) opens, when more shoppers have reported it, and when it closes. Use it to open and resolve incidents in your own monitoring or incident tool.
 
-- Notify a merchant URL when agents search for something with zero matching results (missing-inventory opportunity).
-- Notify on quota thresholds (80% / 100%).
+Set it per store in the **Webhook** card at the bottom of the store's **Site issues** page. The payload, the `X-Horizon-*` headers, the signature check with code samples and the retry schedule are documented under [Site issues → Webhook](/docs/site-issues#webhook).
+
+## More events (coming soon)
+
+Two more messages to a merchant address are on the [roadmap](https://byte8.io/products/horizon):
+
+- When agents search for something with zero matching results (missing-inventory opportunity).
+- On quota thresholds (80% / 100%).
 
 Not shipped yet.
 
-## Debugging webhook traffic
+## Debugging catalog invalidation
 
 If you suspect invalidations aren't firing:
 

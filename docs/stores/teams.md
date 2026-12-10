@@ -44,7 +44,7 @@ Horizon sends three kinds of email about a store:
 
 | Email | When | Who receives it |
 |---|---|---|
-| **Store alerts** | The assistant has an unusually busy day, or reaches the store's daily reply cap (see [Bot protection](/docs/assistant#bot-protection)) | The store's owner and the organisation's people who have store alerts switched on |
+| **Store alerts** | The assistant has an unusually busy day, or reaches the store's daily reply cap (see [Bot protection](/docs/assistant#bot-protection)). Also when several shoppers report the same fault on the site (see [Site issues](/docs/site-issues)), unless that issue went to Pulsar | The store's owner and the organisation's people who have store alerts switched on |
 | **Monthly summary** | After each billing month: conversations, assistant replies, MCP tool calls, the busiest day and the questions shoppers asked that the store has no published answer to | The account owner; also the organisation's people who have it switched on, when every store of the account is shared with that organisation |
 | **Usage warnings** | A monthly allowance is on course to run out, at 80 % used and when it is reached | The account owner only |
 

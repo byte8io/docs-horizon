@@ -45,7 +45,7 @@ Reports that have not become an issue are listed under **Single reports**, so a 
 You are told once per issue, when it opens.
 
 - **Email**, to the store's owner and to the people in your organisation who receive store alerts (Settings → Email). It has the number of shoppers, the time span and what they wrote.
-- **Pulsar**, if your account monitors the same site there on the Sentry plan or higher. The issue becomes a Pulsar alert, goes to your Pulsar channels, and Horizon sends no email of its own. Checkout and payment issues are raised as critical, the others as warnings. When the issue closes, the alert is resolved.
+- **Pulsar**, if your account monitors the same site there on the Sentry plan or higher. The issue becomes a Pulsar alert, goes to your Pulsar channels, and Horizon sends no email of its own. Checkout and payment issues are raised as critical, the others as warnings. When the issue closes, the alert is resolved. Nothing needs setting up; see [Horizon site issues](https://docs.byte8.io/pulsar/docs/alerts/horizon-site-issues) in the Pulsar docs.
 - **Webhook**, if you set one (below).
 
 ## Webhook
