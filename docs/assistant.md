@@ -27,6 +27,20 @@ The chat button is a labelled pill — "Ask Carlo", "Frag Carlo", in the store v
 
 Config is cached for 1 hour on the Magento side — run `bin/magento cache:flush` to pick up dashboard changes immediately. Browsers cache the widget script itself for 5 minutes, so a change to the widget's look (including after a Horizon release) reaches shoppers within a few minutes; to see it at once, hard-reload the page.
 
+## The chat window
+
+Shoppers get a few controls of their own, in the store view's language. None of them needs an extension update: the widget is served by Horizon.
+
+- **Suggested questions.** Under the greeting the widget offers buttons a shopper can press instead of typing. By default these are three built-in questions (order status, delivery time, returns) in the shopper's language. Under **Dashboard → Assistant → Suggested questions** you can write up to four of your own (80 characters each) or switch them off. Your own questions are shown as you wrote them, in one language.
+- **Thumbs up / down.** Each finished reply can be rated. You see the ratings in **Conversations**: a "Helpful" or "Not helpful" marker on the conversation and on the reply itself.
+- **Contact page.** Enter the address of your contact page under **Dashboard → Assistant → Contact page**. The assistant gives it to shoppers when it cannot help or they ask for a person, and the widget shows a "Contact us" link after a thumbs-down. Nothing the shopper typed is sent to that page.
+- **Knows the page.** On a product page a shopper can ask "is this in stock in blue?" without naming the product. The widget sends the page's address (without its query string), its title and the product SKU with each message. Horizon uses them for that reply and does not store them.
+- **Stop.** While a reply is being written, the Send button becomes Stop. The text written so far stays. The reply still counts towards your allowance, and the full text appears in the transcript.
+- **New conversation.** The **+** button in the header starts again from the greeting. The earlier conversation stays in your dashboard.
+- **Size.** A header button steps the window through three sizes: 360 × 520, 400 × 800, and 600 wide at the full height of the browser window. The middle size is remembered on the next page; the widest is not, so it never covers a product page the shopper has just opened. On a phone the widest size fills the screen.
+- **Long answers.** While a reply is written the window stops scrolling once the reply's first line reaches the top, so the shopper reads from the start.
+- **Copy and download.** Two header buttons copy the conversation or save it as a text file.
+
 ## Your FAQ
 
 **Dashboard → Store → FAQ** holds the answers your team writes for the questions shoppers ask most. The assistant searches these first (`search_faq`, called alongside the store information) and quotes the best match in your wording, so write each entry as a plain fact in your store's voice — one question, one answer — and add **keywords** for the other ways shoppers phrase it, including the other language. Entries can be switched off without deleting them; a store holds up to 500.
