@@ -32,7 +32,7 @@ Each report has a category, a one-sentence summary written by the assistant in E
 
 ## When a report becomes a site issue
 
-- **It opens** when 3 different shoppers report the same category within 6 hours. One report never opens an issue: a single shopper may simply have missed a button.
+- **It opens** when enough shoppers report the same category within 6 hours. Unless you change it, that is 3 different shoppers, or 2 when the suggested fixes did not help one of them (see below). One shopper never opens an issue: a single person may have a browser extension that breaks the page, or a card that is declined.
 - **It grows** as more shoppers report the same category.
 - **It closes** after 12 hours without a new report, or when you press **Mark resolved**. Reports from before that moment never reopen it; new reports can open a new issue.
 
@@ -40,11 +40,30 @@ Two things are left out on purpose. Conversations marked as likely automated do 
 
 Reports that have not become an issue are listed under **Single reports**, so a low-traffic store still sees them.
 
+### Reports that weigh more
+
+When a shopper reports a problem, the assistant suggests what to try: reload the page, another browser or device, clearing cookies. If the shopper answers that it still does not work, or says from the start that they already tried another browser or device, the report is marked **Tried the fixes, still failing**. A problem that survives those steps is unlikely to be the shopper's own device, so that shopper counts twice.
+
+Reports are added up in points: 1 for a shopper, 2 for a shopper whose problem survived the fixes. An issue opens when the points reach your setting.
+
+### How many reports open an issue
+
+Set this per store in the **When reports become an issue** card on the Site issues page. It always takes at least 2 different shoppers.
+
+| Setting | An issue opens with | Or as few as |
+|---|---|---|
+| 2 points | 2 shoppers | |
+| 3 points (default) | 3 shoppers | 2 shoppers, when the fixes did not help one of them |
+| 4 points | 4 shoppers | 2 shoppers, when the fixes helped neither |
+| 5 points | 5 shoppers | 3 shoppers, when the fixes did not help two of them |
+
+Use 2 for a store with few visitors, where three reports in six hours may never happen. Raise it if you are told about problems that turn out to be nothing. A change applies to new reports and leaves open issues open.
+
 ## How you are told
 
 You are told once per issue, when it opens.
 
-- **Email**, to the store's owner and to the people in your organisation who receive store alerts (Settings → Email). It has the number of shoppers, the time span and what they wrote.
+- **Email**, to the store's owner and to the people in your organisation who receive store alerts (Settings → Email). It has the number of shoppers, how many of them still had the problem after trying the fixes, the time span and what they wrote.
 - **Pulsar**, if your account monitors the same site there on the Sentry plan or higher. The issue becomes a Pulsar alert, goes to your Pulsar channels, and Horizon sends no email of its own. Checkout and payment issues are raised as critical, the others as warnings. When the issue closes, the alert is resolved. Nothing needs setting up; see [Horizon site issues](https://docs.byte8.io/pulsar/docs/alerts/horizon-site-issues) in the Pulsar docs.
 - **Webhook**, if you set one (below).
 
@@ -72,6 +91,7 @@ Horizon posts a JSON message when an issue opens, when more shoppers have report
     "summary": "Cart to checkout stuck on spinner",
     "report_count": 3,
     "visitor_count": 3,
+    "confirmed_count": 1,
     "first_report_at": "2026-12-06T04:07:34.624371Z",
     "last_report_at": "2026-12-06T08:47:34.629087Z",
     "closed_at": null,
@@ -90,6 +110,7 @@ Horizon posts a JSON message when an issue opens, when more shoppers have report
 | `issue.summary` | The assistant's one-sentence description of the latest report |
 | `issue.report_count` | Conversations that reported it |
 | `issue.visitor_count` | Different shoppers among them |
+| `issue.confirmed_count` | Shoppers among them whose problem was still there after trying the suggested fixes |
 
 The message never contains what a shopper wrote. The `ping` message has `store` and a `message` text and no `issue`.
 
