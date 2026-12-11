@@ -49,6 +49,18 @@ Why a FAQ rather than a page: Knowledge Pages are sent whole on every policy que
 
 The quickest way to fill it is from [Knowledge gaps](/docs/knowledge-gaps): every open topic has an **Answer in FAQ** button that opens a pre-filled entry, and saving it marks the gap resolved.
 
+## Current notice
+
+For temporary situations, such as slower dispatch before a holiday or a carrier strike, set a notice under **Dashboard → Assistant → Current notice**. Unlike an FAQ answer, the assistant always has the notice to hand, so it does not depend on a search finding it.
+
+- **Notice**: your own wording, up to 800 characters. The assistant gives it in the shopper's language.
+- **Applies to**: delivery and order questions (the assistant gives the status of the shopper's own order first, then the notice), or every conversation.
+- **Last day**: the notice stops by itself after this date. Leave it empty to keep it until you remove it. The date is counted in UTC.
+- **Don't give arrival dates**: while the notice is active, orders that have not been sent get no arrival date, only the notice and the promise of a dispatch confirmation with tracking. Orders already sent keep their tracking details.
+- **Late orders**: normally the assistant apologises for a late order and gives your contact details straight away. With this switch on, it gives the notice as the likely reason and offers your contact details for urgent cases only.
+
+A notice does not change your delivery figures. If your dispatch time has really changed, also raise the handling time in Magento under **Stores → Configuration → Byte8 → Horizon → Delivery Estimates**.
+
 ## What it can do
 
 - Search products, quote prices and stock from live tool calls — it only states catalog facts returned by your store, and says so when it can't find something. It can recommend best sellers and top-rated products, confirm colours and sizes on configurable products, and quote reviews.
